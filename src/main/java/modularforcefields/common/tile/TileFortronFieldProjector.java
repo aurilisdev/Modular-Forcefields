@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -56,6 +57,24 @@ import voltaic.prefab.utilities.CapabilityUtils;
 import voltaic.prefab.utilities.object.Location;
 
 public class TileFortronFieldProjector extends TileFortronConnective {
+    public boolean isPlayerPermitted(UUID uuid) {
+	if (level == null) {
+	    return false;
+	}
+	for (Direction direction : Direction.values()) {
+	    if (level.getBlockEntity(worldPosition.relative(direction)) instanceof TileBiometricIdentifier identifier) {
+		for (ItemStack stack : identifier.<ComponentInventory>getComponent(IComponentType.Inventory)
+			.getItems()) {
+		    if (stack.hasTag() && stack.getTag().hasUUID("player")
+			    && uuid.equals(stack.getTag().getUUID("player"))) {
+			return true;
+		    }
+		}
+	    }
+	}
+	return false;
+    }
+
     public static final HashSet<SubtypeModule> VALIDMODULES = Sets.newHashSet(SubtypeModule.values());
     public static final int BASEENERGY = 100;
     private ThreadProjectorCalculationThread calculationThread;
