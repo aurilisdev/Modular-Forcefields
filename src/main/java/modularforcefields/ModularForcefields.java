@@ -37,9 +37,7 @@ public class ModularForcefields {
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public static void onClientSetup(FMLClientSetupEvent event) {
-	event.enqueueWork(() -> {
-	    MFFSClientRegister.setup();
-	});
+	event.enqueueWork(() -> { MFFSClientRegister.setup(); });
     }
 
     @SubscribeEvent
