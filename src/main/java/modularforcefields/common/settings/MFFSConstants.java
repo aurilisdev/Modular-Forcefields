@@ -18,4 +18,7 @@ public class MFFSConstants {
 
     @IntValue(def = 512)
     public static int FIELD_CLEANUP_PER_TICK = 512;
+
+    @IntValue(def = 512, comment = "Maximum fortron field beams rendered (scaled by particle setting: all 100%, decreased 75%, minimal 40%)")
+    public static int MAX_BEAMS = 512;
 }
