@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dusts/redstone"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "R": {
-      "item": "minecraft:repeater"
-    }
+    "D": "#c:dusts/redstone",
+    "F": "modularforcefields:focusmatrix",
+    "R": "minecraft:repeater"
   },
   "pattern": [
     " D ",

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "modularforcefields:moduleupgradeantifriendly"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "H": {
-      "item": "modularforcefields:moduleupgradeantihostile"
-    }
+    "A": "modularforcefields:moduleupgradeantifriendly",
+    "F": "modularforcefields:focusmatrix",
+    "H": "modularforcefields:moduleupgradeantihostile"
   },
   "pattern": [
     "HFA"

@@ -3,6 +3,7 @@
 	"parent": "minecraft:block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "modularforcefields:block/model/fortroncapacitor",
 		"2": "modularforcefields:block/model/fortroncapacitor",
 		"particle": "modularforcefields:block/model/fortroncapacitor"
 	},

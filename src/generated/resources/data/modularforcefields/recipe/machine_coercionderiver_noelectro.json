@@ -11,15 +11,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "P": {
-      "tag": "c:ingots/iron"
-    },
-    "R": {
-      "item": "minecraft:repeater"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "P": "#c:ingots/iron",
+    "R": "minecraft:repeater"
   },
   "pattern": [
     "FPF",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:dusts/redstone"
-    },
-    {
-      "item": "minecraft:paper"
-    }
+    "#c:dusts/redstone",
+    "minecraft:paper"
   ],
   "result": {
     "count": 1,

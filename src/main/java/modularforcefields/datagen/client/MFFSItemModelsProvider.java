@@ -4,13 +4,21 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.registers.ModularForcefieldsItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseItemModelsProvider;
 
 public class MFFSItemModelsProvider extends BaseItemModelsProvider {
 
-    public MFFSItemModelsProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-	super(output, existingFileHelper, ModularForcefields.ID);
+    // 1.21.4: the ExistingFileHelper constructor parameter is gone along with the
+    // helper,
+    // and BaseModelProvider declares getName() abstract so every provider supplies
+    // one.
+    public MFFSItemModelsProvider(PackOutput output) {
+	super(output, ModularForcefields.ID);
+    }
+
+    @Override
+    public String getName() {
+	return "Item Models: " + modID;
     }
 
     @Override

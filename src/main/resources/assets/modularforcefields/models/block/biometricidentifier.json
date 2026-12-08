@@ -3,6 +3,7 @@
 	"parent": "minecraft:block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "modularforcefields:block/model/biometricidentifier",
 		"1": "modularforcefields:block/model/biometricidentifier",
 		"particle": "modularforcefields:block/model/biometricidentifier"
 	},

@@ -112,7 +112,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 	    if (running) {
 		validPlayers.clear();
 		for (Direction direction : Direction.values()) {
-		    BlockEntity entity = level.getBlockEntity(worldPosition.offset(direction.getNormal()));
+		    BlockEntity entity = level.getBlockEntity(worldPosition.offset(direction.getUnitVec3i()));
 		    if (entity instanceof TileBiometricIdentifier identifier) {
 			for (ItemStack stack : identifier.<ComponentInventory>requireComponent(IComponentType.Inventory)
 				.getItems()) {
@@ -217,7 +217,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @SubscribeEvent
     public static void spawnLiving(MobSpawnEvent.SpawnPlacementCheck event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
-	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel()) || !en.getKey().antispawn) {
+	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
+		    || !en.getKey().antispawn) {
 		continue;
 	    }
 	    if (en.getValue().intersects(event.getEntityType().getSpawnAABB(event.getPos().getX(),
@@ -231,7 +232,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @SubscribeEvent
     public static void antiAccessBlockRight(PlayerInteractEvent.RightClickBlock event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
-	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel()) || !en.getKey().blockaccess) {
+	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
+		    || !en.getKey().blockaccess) {
 		continue;
 	    }
 	    if (!en.getValue().contains(event.getPos().getX(), event.getPos().getY(), event.getPos().getZ())) {
@@ -250,7 +252,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @SubscribeEvent
     public static void antiAccessBlockLeft(PlayerInteractEvent.LeftClickBlock event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
-	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel()) || !en.getKey().blockaccess) {
+	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
+		    || !en.getKey().blockaccess) {
 		continue;
 	    }
 	    if (!en.getValue().contains(event.getPos().getX(), event.getPos().getY(), event.getPos().getZ())) {
@@ -268,7 +271,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @SubscribeEvent
     public static void antiAccess(BlockEvent.BreakEvent event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
-	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel()) || !en.getKey().blockalter) {
+	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
+		    || !en.getKey().blockalter) {
 		continue;
 	    }
 	    if (!en.getValue().contains(event.getPos().getX(), event.getPos().getY(), event.getPos().getZ())) {
@@ -286,7 +290,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @SubscribeEvent
     public static void antiAccess(BlockEvent.EntityPlaceEvent event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
-	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel()) || !en.getKey().blockalter) {
+	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
+		    || !en.getKey().blockalter) {
 		continue;
 	    }
 	    if (!en.getValue().contains(event.getPos().getX(), event.getPos().getY(), event.getPos().getZ())) {

@@ -6,6 +6,7 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.common.block.SubtypeMFFSMachine;
 import modularforcefields.common.item.subtype.SubtypeModule;
 import modularforcefields.registers.ModularForcefieldsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -23,9 +24,9 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
     private static final NotCondition ELECTRO_NOT_LOADED = new NotCondition(ELECTRO_LOADED);
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FOCUSMATRIX.get(), 8)
+	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FOCUSMATRIX.get(), 8, registries)
 		//
 		.addPattern("R#R")
 		//
@@ -43,7 +44,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "focus_matrix_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FOCUSMATRIX.get(), 8)
+	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FOCUSMATRIX.get(), 8, registries)
 		//
 		.addPattern("R#R")
 		//
@@ -61,7 +62,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "focus_matrix_noelectro", output);
 
-	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FREQUENCYCARD.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FREQUENCYCARD.get(), 1, registries)
 		//
 		.addIngredient(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.copper))
 		//
@@ -71,7 +72,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "frequency_card_electro", output);
 
-	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FREQUENCYCARD.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_FREQUENCYCARD.get(), 1, registries)
 		//
 		.addIngredient(Tags.Items.INGOTS_COPPER)
 		//
@@ -81,7 +82,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "frequency_card_noelectro", output);
 
-	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_IDENTIFICATIONCARD.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEM_IDENTIFICATIONCARD.get(), 1, registries)
 		//
 		.addIngredient(Tags.Items.DUSTS_REDSTONE)
 		//
@@ -90,7 +91,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "identification_card", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.manipulationscale), 2)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.manipulationscale), 2, registries)
 		//
 		.addPattern("F F")
 		//
@@ -99,7 +100,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_manipulation_scale", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.manipulationtranslate), 2)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.manipulationtranslate), 2,
+			registries)
 		//
 		.addPattern("FSF")
 		//
@@ -109,7 +111,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_manipulation_translate", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapecube), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapecube), 1, registries)
 		//
 		.addPattern("FFF")
 		//
@@ -122,7 +125,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_shape_cube", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapehemisphere), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapehemisphere), 1, registries)
 		//
 		.addPattern("FFF")
 		//
@@ -132,7 +135,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_shape_hemisphere", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapepyramid), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapepyramid), 1, registries)
 		//
 		.addPattern("F  ")
 		//
@@ -144,7 +148,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_shape_pyramid", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapesphere), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.shapesphere), 1, registries)
 		//
 		.addPattern(" F ")
 		//
@@ -157,7 +162,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_shape_sphere", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantifriendly), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantifriendly), 1, registries)
 		//
 		.addPattern(" W ")
 		//
@@ -178,7 +183,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_antifriendly", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantihostile), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantihostile), 1, registries)
 		//
 		.addPattern(" R ")
 		//
@@ -199,7 +204,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_antihostile", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantipersonnel), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantipersonnel), 1, registries)
 		//
 		.addPattern("HFA")
 		//
@@ -212,7 +217,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_antipersonnel", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantispawn), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeantispawn), 1, registries)
 		//
 		.addPattern(" H ")
 		//
@@ -227,7 +232,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_antispawn", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeblockaccess), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeblockaccess), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -244,7 +249,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_blockaccess", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeblockalter), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeblockalter), 1, registries)
 		//
 		.addPattern(" B ")
 		//
@@ -259,7 +264,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_blockalter", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecapacity), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecapacity), 1, registries)
 		//
 		.addPattern("RFR")
 		//
@@ -270,7 +275,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_capacity", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecollection), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecollection), 1, registries)
 		//
 		.addPattern("H H")
 		//
@@ -285,7 +290,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_collection", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecolorchange), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradecolorchange), 1, registries)
 		//
 		.addPattern("DDD")
 		//
@@ -300,7 +305,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_colorchange", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeconfiscate), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeconfiscate), 1, registries)
 		//
 		.addPattern("EYE")
 		//
@@ -317,7 +322,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_confiscate", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradedisintegration), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradedisintegration), 1,
+			registries)
 		//
 		.addPattern(" D ")
 		//
@@ -334,7 +340,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_disintegration", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeinterior), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeinterior), 1, registries)
 		//
 		.addPattern("B")
 		//
@@ -348,7 +354,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_interior", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeshock), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeshock), 1, registries)
 		//
 		.addPattern("DFD")
 		//
@@ -358,7 +365,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_shock", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradespeed), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradespeed), 1, registries)
 		//
 		.addPattern("DDD")
 		//
@@ -372,7 +380,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_speed", output);
 
-	ShapedCraftingRecipeBuilder.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradesponge), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradesponge), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -387,7 +396,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_sponge", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradestabilize), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradestabilize), 1, registries)
 		//
 		.addPattern("FGF")
 		//
@@ -408,7 +417,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "module_upgrade_stabilize", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradestrength), 1)
+		.start(ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradestrength), 1, registries)
 		//
 		.addPattern("SFS")
 		//
@@ -418,14 +427,15 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_strength", output);
 
-	addMachines(output);
+	addMachines(output, registries);
 
     }
 
-    public void addMachines(RecipeOutput output) {
+    public void addMachines(RecipeOutput output, HolderLookup.Provider registries) {
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.biometricidentifier), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.biometricidentifier), 1,
+			registries)
 		//
 		.addPattern("FPF")
 		//
@@ -444,7 +454,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_biometricidentifier_electro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.biometricidentifier), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.biometricidentifier), 1,
+			registries)
 		//
 		.addPattern("FPF")
 		//
@@ -463,7 +474,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_biometricidentifier_noelectro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.coercionderiver), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.coercionderiver), 1,
+			registries)
 		//
 		.addPattern("FPF")
 		//
@@ -482,7 +494,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_coercionderiver_electro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.coercionderiver), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.coercionderiver), 1,
+			registries)
 		//
 		.addPattern("FPF")
 		//
@@ -501,7 +514,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_coercionderiver_noelectro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortroncapacitor), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortroncapacitor), 1,
+			registries)
 		//
 		.addPattern("PFP")
 		//
@@ -520,7 +534,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_fortroncapacitor_electro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortroncapacitor), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortroncapacitor), 1,
+			registries)
 		//
 		.addPattern("PFP")
 		//
@@ -539,7 +554,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_fortroncapacitor_noelectro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortronfieldprojector), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortronfieldprojector), 1,
+			registries)
 		//
 		.addPattern(" D ")
 		//
@@ -560,7 +576,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_fortronfieldprojector_electro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortronfieldprojector), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.fortronfieldprojector), 1,
+			registries)
 		//
 		.addPattern(" D ")
 		//
@@ -581,7 +598,8 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(ModularForcefields.ID, "machine_fortronfieldprojector_noelectro", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.interdictionmatrix), 1)
+		.start(ModularForcefieldsItems.ITEMS_MFFSMACHINE.getValue(SubtypeMFFSMachine.interdictionmatrix), 1,
+			registries)
 		//
 		.addPattern("###")
 		//

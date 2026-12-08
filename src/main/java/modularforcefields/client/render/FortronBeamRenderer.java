@@ -14,8 +14,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -112,10 +112,16 @@ public class FortronBeamRenderer {
 	Minecraft mc = Minecraft.getInstance();
 	Vec3 cam = event.getCamera().getPosition();
 	float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-	TextureAtlasSprite tintSprite = mc.getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS)
+	// 1.21.4: InventoryMenu.BLOCK_ATLAS is gone; the block atlas location now lives
+	// on
+	// TextureAtlas (the same constant Voltaic and Electrodynamics use when they
+	// stitch
+	// the atlas). RenderType.entityTranslucentEmissive takes that ResourceLocation
+	// directly.
+	TextureAtlasSprite tintSprite = mc.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS)
 		.getSprite(ModularForcefields.rl("block/fluid/fortroncolourless"));
 	MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-	RenderType renderType = RenderType.entityTranslucentEmissive(InventoryMenu.BLOCK_ATLAS);
+	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
 	VertexConsumer consumer = buffers.getBuffer(renderType);
 	PoseStack stack = event.getPoseStack();
 	stack.pushPose();

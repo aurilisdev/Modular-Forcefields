@@ -8,14 +8,15 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.common.block.BlockMachine;
 
 public class MFFSBlockTagsProvider extends BlockTagsProvider {
 
-    public MFFSBlockTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, ModularForcefields.ID, existingFileHelper);
+    // 1.21.4: BlockTagsProvider's trailing ExistingFileHelper constructor argument
+    // is gone
+    // along with the helper itself, and addTags takes a HolderLookup.Provider.
+    public MFFSBlockTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
+	super(output, lookupProvider, ModularForcefields.ID);
     }
 
     @Override

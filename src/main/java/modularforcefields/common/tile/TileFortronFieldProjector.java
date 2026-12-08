@@ -368,7 +368,7 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 	    if (broken) {
 		break;
 	    }
-	    BlockEntity entity = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
+	    BlockEntity entity = level.getBlockEntity(worldPosition.offset(dir.getUnitVec3i()));
 
 	    if (entity == null) {
 		continue;
@@ -420,7 +420,7 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 
 	    for (Direction dir : Direction.values()) {
 
-		BlockEntity entity = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
+		BlockEntity entity = level.getBlockEntity(worldPosition.offset(dir.getUnitVec3i()));
 		if (entity == null) {
 		    continue;
 		}
@@ -554,15 +554,14 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 				ContainerFortronFieldProjector.SLOT_NORTH[1]));
 	int newxRadiusPos = newshiftedPosition.getX() + Math.min(64, countModules(SubtypeModule.manipulationscale,
 		ContainerFortronFieldProjector.SLOT_EAST[0], ContainerFortronFieldProjector.SLOT_EAST[1]));
-	int newyRadiusPos = Math.min(level.getMaxBuildHeight(),
-		Math.max(level.getMinBuildHeight(),
-			newshiftedPosition.getY() + countModules(SubtypeModule.manipulationscale,
-				ContainerFortronFieldProjector.SLOT_UP[0], ContainerFortronFieldProjector.SLOT_UP[1])));
+	int newyRadiusPos = Math.min(level.getMaxY(),
+		Math.max(level.getMinY(), newshiftedPosition.getY() + countModules(SubtypeModule.manipulationscale,
+			ContainerFortronFieldProjector.SLOT_UP[0], ContainerFortronFieldProjector.SLOT_UP[1])));
 	int newzRadiusPos = newshiftedPosition.getZ() + Math.min(64, countModules(SubtypeModule.manipulationscale,
 		ContainerFortronFieldProjector.SLOT_SOUTH[0], ContainerFortronFieldProjector.SLOT_SOUTH[1]));
 	int newxRadiusNeg = newshiftedPosition.getX() - Math.min(64, countModules(SubtypeModule.manipulationscale,
 		ContainerFortronFieldProjector.SLOT_WEST[0], ContainerFortronFieldProjector.SLOT_WEST[1]));
-	int newyRadiusNeg = Math.max(level.getMinBuildHeight(),
+	int newyRadiusNeg = Math.max(level.getMinY(),
 		newshiftedPosition.getY() - countModules(SubtypeModule.manipulationscale,
 			ContainerFortronFieldProjector.SLOT_DOWN[0], ContainerFortronFieldProjector.SLOT_DOWN[1]));
 	int newzRadiusNeg = newshiftedPosition.getZ() - Math.min(64, countModules(SubtypeModule.manipulationscale,

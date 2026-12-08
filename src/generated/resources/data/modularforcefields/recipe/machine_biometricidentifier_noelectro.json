@@ -11,15 +11,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:paper"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "P": {
-      "tag": "c:ingots/iron"
-    }
+    "#": "minecraft:paper",
+    "F": "modularforcefields:focusmatrix",
+    "P": "#c:ingots/iron"
   },
   "pattern": [
     "FPF",

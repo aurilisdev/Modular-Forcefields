@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "S": {
-      "item": "modularforcefields:moduleupgradeshock"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "S": "modularforcefields:moduleupgradeshock"
   },
   "pattern": [
     "SFS"

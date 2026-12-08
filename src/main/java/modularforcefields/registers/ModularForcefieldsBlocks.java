@@ -7,7 +7,7 @@ import modularforcefields.common.tile.TileFortronFieldProjector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -24,10 +24,18 @@ public class ModularForcefieldsBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK,
 	    ModularForcefields.ID);
 
+    /*
+     * 1.21.4: two changes here. BlockMachine now takes the registration id as a
+     * second constructor argument (it sets Properties.setId itself, since NeoForge
+     * consumes the key inside the base constructors), and DeferredRegister's
+     * Function<ResourceLocation, ...> overloads hand that id to the factory for
+     * free. useItemOn also returns InteractionResult now - ItemInteractionResult
+     * was removed. Same shape as Nuclear Science's port.
+     */
     public static final BulkDeferredHolder<Block, BlockMachine, SubtypeMFFSMachine> BLOCKS_MFFSMACHINE = new BulkDeferredHolder<>(
-	    SubtypeMFFSMachine.values(), subtype -> BLOCKS.register(subtype.tag(), () -> new BlockMachine(subtype) {
+	    SubtypeMFFSMachine.values(), subtype -> BLOCKS.register(subtype.tag(), id -> new BlockMachine(subtype, id) {
 		@Override
-		protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+		protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		    if (level.getBlockEntity(pos) instanceof TileFortronFieldProjector proj && proj.shouldColor) {
 			for (DyeColor col : DyeColor.values()) {
@@ -44,6 +52,6 @@ public class ModularForcefieldsBlocks {
 		}
 	    }));
     public static final DeferredHolder<Block, BlockFortronField> BLOCK_FORTRONFIELD = BLOCKS.register("fortronfield",
-	    BlockFortronField::new);
+	    id -> new BlockFortronField(id));
 
 }

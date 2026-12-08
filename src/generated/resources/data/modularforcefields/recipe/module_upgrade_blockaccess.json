@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "C": {
-      "tag": "c:chests"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    }
+    "B": "#c:storage_blocks/iron",
+    "C": "#c:chests",
+    "F": "modularforcefields:focusmatrix"
   },
   "pattern": [
     " C ",

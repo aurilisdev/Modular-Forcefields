@@ -49,7 +49,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	if (tile.fortron.getValue() > 0) {
 
 	    BakedModel shape = Minecraft.getInstance().getModelManager()
-		    .getModel(MFFSClientRegister.MODEL_FIELDFORTRON);
+		    .getStandaloneModel(MFFSClientRegister.MODEL_FIELDFORTRON);
 
 	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
 		RenderSystem.setShaderColor(color.rFloat(), color.gFloat(), color.bFloat(), 1);
@@ -69,18 +69,19 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    switch (ProjectionType.values()[tile.typeOrdinal.getValue()]) {
 	    case HEMISPHERE:
 		ibakedmodel = Minecraft.getInstance().getModelManager()
-			.getModel(MFFSClientRegister.MODEL_PREVIEWHALFSPHERE);
+			.getStandaloneModel(MFFSClientRegister.MODEL_PREVIEWHALFSPHERE);
 		break;
 	    case PYRAMID:
 		ibakedmodel = Minecraft.getInstance().getModelManager()
-			.getModel(MFFSClientRegister.MODEL_PREVIEWPYRAMID);
+			.getStandaloneModel(MFFSClientRegister.MODEL_PREVIEWPYRAMID);
 		break;
 	    case SPHERE:
 		ibakedmodel = Minecraft.getInstance().getModelManager()
-			.getModel(MFFSClientRegister.MODEL_PREVIEWSPHERE);
+			.getStandaloneModel(MFFSClientRegister.MODEL_PREVIEWSPHERE);
 		break;
 	    case CUBE:
-		ibakedmodel = Minecraft.getInstance().getModelManager().getModel(MFFSClientRegister.MODEL_PREVIEWCUBE);
+		ibakedmodel = Minecraft.getInstance().getModelManager()
+			.getStandaloneModel(MFFSClientRegister.MODEL_PREVIEWCUBE);
 		break;
 	    default:
 	    case NONE:

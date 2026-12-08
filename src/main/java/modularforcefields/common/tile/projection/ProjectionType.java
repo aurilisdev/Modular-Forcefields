@@ -167,10 +167,9 @@ public enum ProjectionType {
 	int minX = centerX - radius;
 	int maxX = centerX + radius;
 
-	int minY = hemisphere ? Math.max(level.getMinBuildHeight(), centerY)
-		: Math.max(level.getMinBuildHeight(), centerY - radius);
+	int minY = hemisphere ? Math.max(level.getMinY(), centerY) : Math.max(level.getMinY(), centerY - radius);
 
-	int maxY = Math.min(level.getMaxBuildHeight() - 1, centerY + radius);
+	int maxY = Math.min(level.getMaxY() - 1, centerY + radius);
 
 	int minZ = centerZ - radius;
 	int maxZ = centerZ + radius;
@@ -212,7 +211,7 @@ public enum ProjectionType {
 		}
 	    }
 	}
-	if (hemisphere && !interior && centerY > level.getMinBuildHeight()) {
+	if (hemisphere && !interior && centerY > level.getMinY()) {
 	    int y = centerY - 1;
 
 	    for (int x = minX; x <= maxX; x++) {
@@ -252,9 +251,9 @@ public enum ProjectionType {
 
 	boolean interior = proj.isInterior();
 
-	int minY = Math.max(level.getMinBuildHeight(), centerY);
+	int minY = Math.max(level.getMinY(), centerY);
 
-	int maxY = Math.min(level.getMaxBuildHeight() - 1, centerY + radius);
+	int maxY = Math.min(level.getMaxY() - 1, centerY + radius);
 
 	for (int x = centerX - radius; x <= centerX + radius; x++) {
 
@@ -284,7 +283,7 @@ public enum ProjectionType {
 		}
 	    }
 	}
-	if (!interior && centerY > level.getMinBuildHeight()) {
+	if (!interior && centerY > level.getMinY()) {
 	    int y = centerY - 1;
 
 	    for (int x = centerX - radius; x <= centerX + radius; x++) {

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:bones"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "G": {
-      "item": "minecraft:ghast_tear"
-    },
-    "P": {
-      "tag": "c:gunpowders"
-    },
-    "R": {
-      "item": "minecraft:rotten_flesh"
-    }
+    "B": "#c:bones",
+    "F": "modularforcefields:focusmatrix",
+    "G": "minecraft:ghast_tear",
+    "P": "#c:gunpowders",
+    "R": "minecraft:rotten_flesh"
   },
   "pattern": [
     " R ",

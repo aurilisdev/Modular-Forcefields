@@ -9,7 +9,6 @@ import modularforcefields.registers.ModularForcefieldsDataComponentTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -51,8 +50,15 @@ public class ItemFortronFrequencyCard extends ItemVoltaic {
 	return super.onItemUseFirst(stack, context);
     }
 
+    /*
+     * 1.21.4: InteractionResultHolder was deleted along with the
+     * "use returns a holder" shape - Item.use(Level, Player, InteractionHand) now
+     * returns a plain InteractionResult and the consumed stack travels in
+     * SynchedEntityData/the caller's hand instead. The behaviour is unchanged: run
+     * onUsage, then defer to super.
+     */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
+    public InteractionResult use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
 	onUsage(pPlayer, pPlayer.getItemInHand(pUsedHand));
 	return super.use(pLevel, pPlayer, pUsedHand);
     }

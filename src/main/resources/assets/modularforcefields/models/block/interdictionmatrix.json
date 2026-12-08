@@ -3,6 +3,7 @@
 	"parent": "minecraft:block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "modularforcefields:block/model/interdictionmatrix",
 		"1": "modularforcefields:block/model/interdictionmatrix",
 		"particle": "modularforcefields:block/model/interdictionmatrix"
 	},

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "L": {
-      "tag": "c:leathers"
-    },
-    "P": {
-      "item": "minecraft:cooked_porkchop"
-    },
-    "S": {
-      "tag": "c:slime_balls"
-    },
-    "W": {
-      "tag": "minecraft:wool"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "L": "#c:leathers",
+    "P": "minecraft:cooked_porkchop",
+    "S": "#c:slime_balls",
+    "W": "#minecraft:wool"
   },
   "pattern": [
     " W ",

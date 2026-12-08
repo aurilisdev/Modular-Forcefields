@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "R": {
-      "item": "minecraft:repeater"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "R": "minecraft:repeater"
   },
   "pattern": [
     "RFR"

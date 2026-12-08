@@ -2,13 +2,14 @@ package modularforcefields.datagen.client;
 
 import modularforcefields.ModularForcefields;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseSoundProvider;
 
 public class MFFSSoundProvider extends BaseSoundProvider {
 
-    public MFFSSoundProvider(PackOutput output, ExistingFileHelper helper) {
-	super(output, helper, ModularForcefields.ID);
+    // 1.21.4: the ExistingFileHelper constructor parameter is gone along with the
+    // helper.
+    public MFFSSoundProvider(PackOutput output) {
+	super(output, ModularForcefields.ID);
     }
 
     @Override

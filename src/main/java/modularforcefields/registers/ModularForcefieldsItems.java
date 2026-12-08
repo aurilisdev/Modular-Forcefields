@@ -10,6 +10,8 @@ import modularforcefields.common.item.ItemIdentificationCard;
 import modularforcefields.common.item.ItemModule;
 import modularforcefields.common.item.subtype.SubtypeModule;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -27,6 +29,18 @@ public class ModularForcefieldsItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ModularForcefields.ID);
 
+    /*
+     * 1.21.4: every Item now requires Properties.setId(...) - NeoForge consumes the
+     * registry key inside Item.<init>, so a missing id throws "Item id not set" at
+     * registration time rather than failing to compile. DeferredRegister's
+     * Function<ResourceLocation, ...> overloads inject the namespace-prefixed id,
+     * and this helper puts it on the properties. Block items are exempt: Volt's
+     * BlockItemVoltaic derives the item id from the block key itself.
+     */
+    private static Item.Properties itemProps(ResourceLocation id) {
+	return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
+    }
+
     public static final BulkDeferredHolder<Item, BlockItemDescriptable, SubtypeMFFSMachine> ITEMS_MFFSMACHINE = new BulkDeferredHolder<>(
 	    SubtypeMFFSMachine.values(),
 	    subtype -> ITEMS.register(subtype.tag(),
@@ -34,13 +48,13 @@ public class ModularForcefieldsItems {
 			    new Item.Properties(), ModularForcefieldsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemModule, SubtypeModule> ITEMS_MODULE = new BulkDeferredHolder<>(
 	    SubtypeModule.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemModule(subtype, new Item.Properties(), ModularForcefieldsCreativeTabs.MAIN)));
+		    id -> new ItemModule(subtype, itemProps(id), ModularForcefieldsCreativeTabs.MAIN)));
     public static final DeferredHolder<Item, Item> ITEM_FOCUSMATRIX = ITEMS.register("focusmatrix",
-	    () -> new ItemVoltaic(new Item.Properties(), ModularForcefieldsCreativeTabs.MAIN));
+	    id -> new ItemVoltaic(itemProps(id), ModularForcefieldsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, Item> ITEM_IDENTIFICATIONCARD = ITEMS.register("identificationcard",
-	    () -> new ItemIdentificationCard(new Item.Properties().stacksTo(1)));
+	    id -> new ItemIdentificationCard(itemProps(id).stacksTo(1)));
     public static final DeferredHolder<Item, Item> ITEM_FREQUENCYCARD = ITEMS.register("frequencycard",
-	    () -> new ItemFortronFrequencyCard(new Item.Properties().stacksTo(1)));
+	    id -> new ItemFortronFrequencyCard(itemProps(id).stacksTo(1)));
 
     @EventBusSubscriber(value = Dist.CLIENT, modid = ModularForcefields.ID)
     private static class MFFSCreativeRegistry {

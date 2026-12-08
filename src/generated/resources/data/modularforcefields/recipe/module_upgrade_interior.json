@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:storage_blocks/lapis"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    }
+    "B": "#c:storage_blocks/lapis",
+    "F": "modularforcefields:focusmatrix"
   },
   "pattern": [
     "B",

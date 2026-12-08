@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "H": {
-      "item": "minecraft:hopper"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "H": "minecraft:hopper"
   },
   "pattern": [
     "H H",

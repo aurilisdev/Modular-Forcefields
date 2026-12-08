@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": {
-      "tag": "c:ender_pearls"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "Y": {
-      "item": "minecraft:ender_eye"
-    }
+    "E": "#c:ender_pearls",
+    "F": "modularforcefields:focusmatrix",
+    "Y": "minecraft:ender_eye"
   },
   "pattern": [
     "EYE",

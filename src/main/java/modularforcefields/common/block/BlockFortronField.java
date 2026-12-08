@@ -7,6 +7,9 @@ import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.common.world.FortronFieldData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,9 +34,16 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BlockFortronField extends Block {
     public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
-    public BlockFortronField() {
-	super(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
-		.strength(-1.0F, 3600000.0F).noOcclusion());
+    // 1.21.4: NeoForge consumes the registry key inside BlockBehaviour.<init>, so a
+    // block constructed without an id throws "Block id not set" at registration
+    // time
+    // rather than failing to compile. The id therefore has to be available before
+    // the
+    // super call, which means taking it as a constructor parameter (the Voltaic
+    // convention - see GenericMachineBlock/BlockMultiSubnode).
+    public BlockFortronField(ResourceLocation id) {
+	super(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)).mapColor(MapColor.STONE)
+		.instrument(NoteBlockInstrument.BASEDRUM).strength(-1.0F, 3600000.0F).noOcclusion());
 	registerDefaultState(stateDefinition.any().setValue(COLOR, DyeColor.LIGHT_BLUE));
     }
 
@@ -124,7 +134,7 @@ public class BlockFortronField extends Block {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
 	return true;
     }
 

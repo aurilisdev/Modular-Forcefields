@@ -11,12 +11,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/copper"
-    },
-    {
-      "item": "minecraft:paper"
-    }
+    "#c:ingots/copper",
+    "minecraft:paper"
   ],
   "result": {
     "count": 1,

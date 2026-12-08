@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:buckets/empty"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    }
+    "B": "#c:buckets/empty",
+    "F": "modularforcefields:focusmatrix"
   },
   "pattern": [
     "BBB",

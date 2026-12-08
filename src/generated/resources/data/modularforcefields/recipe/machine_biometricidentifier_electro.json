@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:paper"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "#": "minecraft:paper",
+    "F": "modularforcefields:focusmatrix",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "FPF",

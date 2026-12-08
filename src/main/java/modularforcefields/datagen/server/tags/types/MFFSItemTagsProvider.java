@@ -7,13 +7,15 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class MFFSItemTagsProvider extends ItemTagsProvider {
 
+    // 1.21.4: the trailing ExistingFileHelper constructor argument is gone along
+    // with the
+    // helper itself.
     public MFFSItemTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider,
-	    BlockTagsProvider provider, ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, provider.contentsGetter(), ModularForcefields.ID, existingFileHelper);
+	    BlockTagsProvider provider) {
+	super(output, lookupProvider, provider.contentsGetter(), ModularForcefields.ID);
     }
 
     @Override

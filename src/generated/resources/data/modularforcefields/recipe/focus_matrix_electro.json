@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:plates/steel"
-    },
-    "D": {
-      "tag": "c:gems/diamond"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "#": "#c:plates/steel",
+    "D": "#c:gems/diamond",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     "R#R",

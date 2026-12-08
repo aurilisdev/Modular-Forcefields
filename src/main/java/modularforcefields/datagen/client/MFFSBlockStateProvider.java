@@ -4,17 +4,27 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.common.block.SubtypeMFFSMachine;
 import modularforcefields.registers.ModularForcefieldsBlocks;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseBlockstateProvider;
 
 public class MFFSBlockStateProvider extends BaseBlockstateProvider {
 
-    public MFFSBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
-	super(output, exFileHelper, ModularForcefields.ID);
+    // 1.21.4: the ExistingFileHelper constructor parameter is gone along with the
+    // helper,
+    // the registration hook was renamed from registerStatesAndModels() to
+    // registerModels(),
+    // and BaseModelProvider declares getName() abstract so every provider supplies
+    // one.
+    public MFFSBlockStateProvider(PackOutput output) {
+	super(output, ModularForcefields.ID);
     }
 
     @Override
-    protected void registerStatesAndModels() {
+    public String getName() {
+	return "Block States: " + modID;
+    }
+
+    @Override
+    protected void registerModels() {
 
 	simpleBlock(ModularForcefieldsBlocks.BLOCK_FORTRONFIELD.get(),
 		existingBlock(ModularForcefieldsBlocks.BLOCK_FORTRONFIELD), false);

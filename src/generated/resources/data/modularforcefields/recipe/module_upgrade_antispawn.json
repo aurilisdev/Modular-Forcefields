@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "modularforcefields:moduleupgradeantifriendly"
-    },
-    "H": {
-      "item": "modularforcefields:moduleupgradeantihostile"
-    }
+    "A": "modularforcefields:moduleupgradeantifriendly",
+    "H": "modularforcefields:moduleupgradeantihostile"
   },
   "pattern": [
     " H ",

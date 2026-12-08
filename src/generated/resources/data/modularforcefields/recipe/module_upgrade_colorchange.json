@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dusts/glowstone"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    }
+    "D": "#c:dusts/glowstone",
+    "F": "modularforcefields:focusmatrix"
   },
   "pattern": [
     "DDD",

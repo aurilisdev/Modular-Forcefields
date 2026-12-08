@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "modularforcefields:moduleupgradeshock"
-    },
-    "C": {
-      "tag": "c:chests/ender"
-    },
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    }
+    "#": "modularforcefields:moduleupgradeshock",
+    "C": "#c:chests/ender",
+    "F": "modularforcefields:focusmatrix"
   },
   "pattern": [
     "###",

@@ -5,17 +5,20 @@ import java.util.concurrent.CompletableFuture;
 import modularforcefields.datagen.server.tags.types.MFFSBlockTagsProvider;
 import modularforcefields.datagen.server.tags.types.MFFSItemTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class MFFSTagsProvider {
 
-    public static void addTagProviders(DataGenerator generator, PackOutput output,
-	    CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper helper) {
-	MFFSBlockTagsProvider blockProvider = new MFFSBlockTagsProvider(output, lookupProvider, helper);
-	generator.addProvider(true, blockProvider);
-	generator.addProvider(true, new MFFSItemTagsProvider(output, lookupProvider, blockProvider, helper));
+    // 1.21.4: must go through the event's addProvider(T). DataGenerator.addProvider
+    // still
+    // requires the leading boolean and is not what GatherDataEvent exposes. The
+    // ExistingFileHelper parameter is gone along with the helper itself.
+    public static void addTagProviders(GatherDataEvent.Client event, PackOutput output,
+	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	MFFSBlockTagsProvider blockProvider = new MFFSBlockTagsProvider(output, lookupProvider);
+	event.addProvider(blockProvider);
+	event.addProvider(new MFFSItemTagsProvider(output, lookupProvider, blockProvider));
     }
 
 }

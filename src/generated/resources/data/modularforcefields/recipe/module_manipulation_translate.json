@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "S": {
-      "item": "modularforcefields:modulemanipulationscale"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "S": "modularforcefields:modulemanipulationscale"
   },
   "pattern": [
     "FSF"

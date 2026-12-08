@@ -11,7 +11,7 @@ import modularforcefields.client.screen.ScreenInterdictionMatrix;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import modularforcefields.registers.ModularForcefieldsMenuTypes;
 import modularforcefields.registers.ModularForcefieldsTiles;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,16 +27,18 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = ModularForcefields.ID, value = { Dist.CLIENT })
 public class MFFSClientRegister {
-    public static final ModelResourceLocation MODEL_PREVIEWCUBE = ModelResourceLocation
-	    .standalone(ModularForcefields.rl("block/previewcube"));
-    public static final ModelResourceLocation MODEL_PREVIEWSPHERE = ModelResourceLocation
-	    .standalone(ModularForcefields.rl("block/previewsphere"));
-    public static final ModelResourceLocation MODEL_PREVIEWHALFSPHERE = ModelResourceLocation
-	    .standalone(ModularForcefields.rl("block/previewhalfsphere"));
-    public static final ModelResourceLocation MODEL_PREVIEWPYRAMID = ModelResourceLocation
-	    .standalone(ModularForcefields.rl("block/previewpyramid"));
-    public static final ModelResourceLocation MODEL_FIELDFORTRON = ModelResourceLocation
-	    .standalone(ModularForcefields.rl("block/fortronfieldprojector_fortron"));
+    // 1.21.4: the model loader no longer carries a "variant", so standalone models
+    // are
+    // registered and looked up by plain ResourceLocation and ModelResourceLocation
+    // .standalone(...) is gone. Renderers must use
+    // ModelManager.getStandaloneModel(...)
+    // rather than getModel(...) - same change as Nuclear Science's port.
+    public static final ResourceLocation MODEL_PREVIEWCUBE = ModularForcefields.rl("block/previewcube");
+    public static final ResourceLocation MODEL_PREVIEWSPHERE = ModularForcefields.rl("block/previewsphere");
+    public static final ResourceLocation MODEL_PREVIEWHALFSPHERE = ModularForcefields.rl("block/previewhalfsphere");
+    public static final ResourceLocation MODEL_PREVIEWPYRAMID = ModularForcefields.rl("block/previewpyramid");
+    public static final ResourceLocation MODEL_FIELDFORTRON = ModularForcefields
+	    .rl("block/fortronfieldprojector_fortron");
 
     @SubscribeEvent
     public static void onModelEvent(ModelEvent.RegisterAdditional event) {

@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "modularforcefields:focusmatrix"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "R": {
-      "item": "minecraft:repeater"
-    }
+    "F": "modularforcefields:focusmatrix",
+    "P": "#c:plates/steel",
+    "R": "minecraft:repeater"
   },
   "pattern": [
     "FPF",
