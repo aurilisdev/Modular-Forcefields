@@ -1,6 +1,6 @@
 package modularforcefields.common.item;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 import modularforcefields.common.tile.TileFortronConnective;
 import modularforcefields.prefab.utils.MFFSTextUtils;
@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -63,12 +64,17 @@ public class ItemFortronFrequencyCard extends ItemVoltaic {
 	return super.use(pLevel, pPlayer, pUsedHand);
     }
 
+    /*
+     * 1.21.5: the tooltip list was replaced by a Consumer<Component> sink plus a
+     * TooltipDisplay, so lines are emitted with accept(...) instead of
+     * list.add(...).
+     */
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents,
-	    TooltipFlag tooltipFlag) {
-	super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltips, TooltipFlag tooltipFlag) {
+	super.appendHoverText(stack, context, display, tooltips, tooltipFlag);
 	if (stack.has(ModularForcefieldsDataComponentTypes.FREQUENCY)) {
-	    tooltipComponents.add(MFFSTextUtils.chatMessage("frequencycard.freq",
+	    tooltips.accept(MFFSTextUtils.chatMessage("frequencycard.freq",
 		    stack.get(ModularForcefieldsDataComponentTypes.FREQUENCY)));
 	}
 

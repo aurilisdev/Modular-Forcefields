@@ -11,10 +11,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentTickable;
@@ -30,7 +31,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
     @Override
     public void render(TileFortronFieldProjector tile, float partialTicks, PoseStack poseStack,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = tile.getLevel();
 	if (level == null)
 	    return;
@@ -45,10 +46,10 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
 	Color color = new Color(dyeColor.getFireworkColor());
 
-	BakedModel ibakedmodel = null;
+	SimpleModelWrapper ibakedmodel = null;
 	if (tile.fortron.getValue() > 0) {
 
-	    BakedModel shape = Minecraft.getInstance().getModelManager()
+	    SimpleModelWrapper shape = Minecraft.getInstance().getModelManager()
 		    .getStandaloneModel(MFFSClientRegister.MODEL_FIELDFORTRON);
 
 	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
@@ -60,7 +61,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    } else {
 		poseStack.pushPose();
 	    }
-	    for (BakedQuad quad : shape.getQuads(null, null, level.random)) {
+	    for (BakedQuad quad : shape.getQuads(null)) {
 		bufferIn.getBuffer(RenderType.translucent()).putBulkData(poseStack.last(), quad, color.rFloat(),
 			color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
 	    }
@@ -95,7 +96,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 		    RenderingUtils.renderModel(ibakedmodel, RenderType.translucent(), poseStack, bufferIn,
 			    combinedLightIn, combinedOverlayIn);
 		}
-		for (BakedQuad quad : ibakedmodel.getQuads(null, null, level.random)) {
+		for (BakedQuad quad : ibakedmodel.getQuads(null)) {
 		    bufferIn.getBuffer(RenderType.translucent()).putBulkData(poseStack.last(), quad, color.rFloat(),
 			    color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
 		}

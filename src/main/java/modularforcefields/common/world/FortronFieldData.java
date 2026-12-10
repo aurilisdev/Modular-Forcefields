@@ -2,8 +2,12 @@ package modularforcefields.common.world;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.annotation.Nullable;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -13,15 +17,11 @@ import modularforcefields.common.packet.PacketFortronBeam;
 import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.registers.ModularForcefieldsBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.storage.DimensionDataStorage;
+import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.Vec3;
 
 public final class FortronFieldData extends SavedData {
@@ -63,9 +63,7 @@ public final class FortronFieldData extends SavedData {
 
     public static FortronFieldData get(ServerLevel level) {
 
-	DimensionDataStorage storage = level.getDataStorage();
-
-	return storage.computeIfAbsent(new Factory<>(FortronFieldData::new, FortronFieldData::load), DATA_NAME);
+	return level.getDataStorage().computeIfAbsent(TYPE);
     }
 
     /**
@@ -456,110 +454,117 @@ public final class FortronFieldData extends SavedData {
 	}
     }
 
-    @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-	tag.putLong("nextProjectorId", nextProjectorId);
+    /*
+     * Positions stay a long array; {@code Codec.LONG_STREAM} is the codec NBT
+     * serialises as a LongArrayTag. This has to be declared before CODEC:
+     * RecordCodecBuilder#create runs its builder immediately, so the nested
+     * ChunkEntry.CODEC below reads POSITION_SET while FortronFieldData is still
+     * initialising.
+     */
+    private static final Codec<LongOpenHashSet> POSITION_SET = Codec.LONG_STREAM.xmap(stream -> {
+	LongOpenHashSet positions = new LongOpenHashSet();
+	stream.forEach(positions::add);
+	return positions;
+    }, LongOpenHashSet::longStream);
 
-	ListTag projectorList = new ListTag();
+    /*
+     * 1.21.5 persists saved data through a codec instead of the removed
+     * SavedData#save(CompoundTag, Provider) pair. The field names, nesting and
+     * value types below reproduce the historical tag exactly - "positions" stays a
+     * long array (Codec.LONG_STREAM is what NBT writes as a LongArrayTag) rather
+     * than becoming a list of numbers - so worlds written by earlier versions keep
+     * loading with no migration step.
+     */
+    public static final Codec<FortronFieldData> CODEC = RecordCodecBuilder.create(instance -> instance
+	    .group(Codec.LONG.optionalFieldOf("nextProjectorId", 1L).forGetter(data -> data.nextProjectorId),
+		    Codec.list(ProjectorEntry.CODEC).optionalFieldOf("projectors", List.of())
+			    .forGetter(FortronFieldData::writeProjectors),
+		    Codec.list(ChunkEntry.CODEC).optionalFieldOf("pendingRemovals", List.of())
+			    .forGetter(FortronFieldData::writePendingRemovals))
+	    .apply(instance, FortronFieldData::read));
+
+    public static final SavedDataType<FortronFieldData> TYPE = new SavedDataType<>(DATA_NAME, FortronFieldData::new,
+	    CODEC);
+
+    private List<ProjectorEntry> writeProjectors() {
+	List<ProjectorEntry> entries = new ArrayList<>();
 
 	for (Long2ObjectMap.Entry<ProjectorData> projectorEntry : projectors.long2ObjectEntrySet()) {
 
-	    CompoundTag projectorTag = new CompoundTag();
-	    projectorTag.putLong("id", projectorEntry.getLongKey());
-
 	    ProjectorData projector = projectorEntry.getValue();
-	    projectorTag.putLong("pos", projector.projectorPos);
-
-	    if (projector.protectionRegion != null) {
-		projectorTag.put("protection", projector.protectionRegion.save());
-	    }
-
-	    ListTag chunkList = new ListTag();
+	    List<ChunkEntry> chunks = new ArrayList<>();
 
 	    for (Long2ObjectMap.Entry<LongOpenHashSet> chunkEntry : projector.fieldsByChunk.long2ObjectEntrySet()) {
-
-		CompoundTag chunkTag = new CompoundTag();
-
-		chunkTag.putLong("chunk", chunkEntry.getLongKey());
-		chunkTag.putLongArray("positions", chunkEntry.getValue().toLongArray());
-		chunkList.add(chunkTag);
+		chunks.add(new ChunkEntry(chunkEntry.getLongKey(), chunkEntry.getValue()));
 	    }
 
-	    projectorTag.put("chunks", chunkList);
-	    projectorList.add(projectorTag);
+	    entries.add(new ProjectorEntry(projectorEntry.getLongKey(), projector.projectorPos,
+		    projector.protectionRegion == null ? Optional.empty()
+			    : Optional.of(projector.protectionRegion.toData()),
+		    chunks));
 	}
-	tag.put("projectors", projectorList);
 
-	ListTag pendingList = new ListTag();
-	for (Long2ObjectMap.Entry<LongOpenHashSet> entry : pendingRemovals.long2ObjectEntrySet()) {
-
-	    CompoundTag chunkTag = new CompoundTag();
-	    chunkTag.putLong("chunk", entry.getLongKey());
-	    chunkTag.putLongArray("positions", entry.getValue().toLongArray());
-
-	    pendingList.add(chunkTag);
-	}
-	tag.put("pendingRemovals", pendingList);
-	return tag;
+	return entries;
     }
 
-    public static FortronFieldData load(CompoundTag tag, HolderLookup.Provider registries) {
-	FortronFieldData data = new FortronFieldData();
-	data.nextProjectorId = Math.max(1, tag.getLong("nextProjectorId"));
+    private List<ChunkEntry> writePendingRemovals() {
+	List<ChunkEntry> entries = new ArrayList<>();
 
-	ListTag projectorList = tag.getList("projectors", Tag.TAG_COMPOUND);
-	for (Tag rawProjector : projectorList) {
-
-	    CompoundTag projectorTag = (CompoundTag) rawProjector;
-
-	    long id = projectorTag.getLong("id");
-
-	    ProjectorData projector = new ProjectorData(projectorTag.getLong("pos"));
-	    if (projectorTag.contains("protection", Tag.TAG_COMPOUND)) {
-		projector.protectionRegion = FortronProtectionRegion.load(id, projectorTag.getCompound("protection"));
-	    }
-
-	    ListTag chunkList = projectorTag.getList("chunks", Tag.TAG_COMPOUND);
-
-	    for (Tag rawChunk : chunkList) {
-		CompoundTag chunkTag = (CompoundTag) rawChunk;
-
-		long chunkKey = chunkTag.getLong("chunk");
-
-		LongOpenHashSet positions = new LongOpenHashSet();
-		for (long packedPos : chunkTag.getLongArray("positions")) {
-		    positions.add(packedPos);
-		}
-
-		if (!positions.isEmpty()) {
-		    projector.fieldsByChunk.put(chunkKey, positions);
-		}
-	    }
-
-	    data.projectors.put(id, projector);
-	    data.nextProjectorId = Math.max(data.nextProjectorId, id + 1);
+	for (Long2ObjectMap.Entry<LongOpenHashSet> entry : pendingRemovals.long2ObjectEntrySet()) {
+	    entries.add(new ChunkEntry(entry.getLongKey(), entry.getValue()));
 	}
 
-	ListTag pendingList = tag.getList("pendingRemovals", Tag.TAG_COMPOUND);
+	return entries;
+    }
 
-	for (Tag rawChunk : pendingList) {
+    private static FortronFieldData read(long nextProjectorId, List<ProjectorEntry> projectors,
+	    List<ChunkEntry> pendingRemovals) {
 
-	    CompoundTag chunkTag = (CompoundTag) rawChunk;
+	FortronFieldData data = new FortronFieldData();
+	data.nextProjectorId = Math.max(1, nextProjectorId);
 
-	    LongOpenHashSet positions = new LongOpenHashSet();
+	for (ProjectorEntry entry : projectors) {
 
-	    for (long packedPos : chunkTag.getLongArray("positions")) {
-		positions.add(packedPos);
+	    ProjectorData projector = new ProjectorData(entry.pos());
+	    projector.protectionRegion = FortronProtectionRegion.fromData(entry.id(), entry.protection().orElse(null));
+
+	    for (ChunkEntry chunk : entry.chunks()) {
+		if (!chunk.positions().isEmpty()) {
+		    projector.fieldsByChunk.put(chunk.chunk(), chunk.positions());
+		}
 	    }
 
-	    if (!positions.isEmpty()) {
-		data.pendingRemovals.put(chunkTag.getLong("chunk"), positions);
+	    data.projectors.put(entry.id(), projector);
+	    data.nextProjectorId = Math.max(data.nextProjectorId, entry.id() + 1);
+	}
+
+	for (ChunkEntry entry : pendingRemovals) {
+	    if (!entry.positions().isEmpty()) {
+		data.pendingRemovals.put(entry.chunk(), entry.positions());
 	    }
 	}
 
 	data.rebuildOwners();
 
 	return data;
+    }
+
+    record ProjectorEntry(long id, long pos, Optional<FortronProtectionRegion.Data> protection,
+	    List<ChunkEntry> chunks) {
+	static final Codec<ProjectorEntry> CODEC = RecordCodecBuilder.create(instance -> instance
+		.group(Codec.LONG.fieldOf("id").forGetter(ProjectorEntry::id),
+			Codec.LONG.fieldOf("pos").forGetter(ProjectorEntry::pos),
+			FortronProtectionRegion.Data.CODEC.optionalFieldOf("protection")
+				.forGetter(ProjectorEntry::protection),
+			Codec.list(ChunkEntry.CODEC).fieldOf("chunks").forGetter(ProjectorEntry::chunks))
+		.apply(instance, ProjectorEntry::new));
+    }
+
+    record ChunkEntry(long chunk, LongOpenHashSet positions) {
+	static final Codec<ChunkEntry> CODEC = RecordCodecBuilder.create(instance -> instance
+		.group(Codec.LONG.fieldOf("chunk").forGetter(ChunkEntry::chunk),
+			POSITION_SET.fieldOf("positions").forGetter(ChunkEntry::positions))
+		.apply(instance, ChunkEntry::new));
     }
 
     public void setProtectionRegion(long projectorId, FortronProtectionRegion region) {

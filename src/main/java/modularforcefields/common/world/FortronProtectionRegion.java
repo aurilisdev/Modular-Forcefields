@@ -2,9 +2,12 @@ package modularforcefields.common.world;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import modularforcefields.common.tile.projection.ProjectionType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 
 public final class FortronProtectionRegion {
 
@@ -183,50 +186,65 @@ public final class FortronProtectionRegion {
 		&& queryMaxZ >= regionMinZ && queryMinZ <= regionMaxZ;
     }
 
-    public CompoundTag save() {
-	CompoundTag tag = new CompoundTag();
+    /**
+     * Serialisable snapshot of a region. 1.21.5 persists saved data through codecs
+     * rather than the removed
+     * {@code SavedData#save(CompoundTag, HolderLookup.Provider)}, so the
+     * hand-rolled tag is replaced by this record.
+     * <p>
+     * Every coordinate is an optional field defaulting to zero: a CUBE region in an
+     * existing world carries {@code minX..maxZ} and no centre keys, a centred
+     * region carries the other four, so requiring either set would make old files
+     * fail to load. Newly written files therefore carry both sets, with the unused
+     * half at zero - an internal shape change only, invisible in game and harmless
+     * on read.
+     */
+    record Data(ProjectionType type, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, int centerX,
+	    int centerY, int centerZ, int radius) {
 
-	tag.putString("type", type.name());
+	/*
+	 * An unrecognised type decodes to NONE instead of failing the whole file,
+	 * matching what the old valueOf/switch pair did by returning a null region.
+	 */
+	private static final Codec<ProjectionType> TYPE_CODEC = Codec.STRING.comapFlatMap(value -> {
+	    try {
+		return DataResult.success(ProjectionType.valueOf(value));
+	    } catch (IllegalArgumentException exception) {
+		return DataResult.success(ProjectionType.NONE);
+	    }
+	}, ProjectionType::name);
 
-	if (type == ProjectionType.CUBE) {
-	    tag.putInt("minX", minX);
-	    tag.putInt("minY", minY);
-	    tag.putInt("minZ", minZ);
-	    tag.putInt("maxX", maxX);
-	    tag.putInt("maxY", maxY);
-	    tag.putInt("maxZ", maxZ);
-	} else {
-	    tag.putInt("centerX", centerX);
-	    tag.putInt("centerY", centerY);
-	    tag.putInt("centerZ", centerZ);
-	    tag.putInt("radius", radius);
-	}
-
-	return tag;
+	static final Codec<Data> CODEC = RecordCodecBuilder
+		.create(instance -> instance
+			.group(TYPE_CODEC.fieldOf("type").forGetter(Data::type),
+				Codec.INT.optionalFieldOf("minX", 0).forGetter(Data::minX),
+				Codec.INT.optionalFieldOf("minY", 0).forGetter(Data::minY),
+				Codec.INT.optionalFieldOf("minZ", 0).forGetter(Data::minZ),
+				Codec.INT.optionalFieldOf("maxX", 0).forGetter(Data::maxX),
+				Codec.INT.optionalFieldOf("maxY", 0).forGetter(Data::maxY),
+				Codec.INT.optionalFieldOf("maxZ", 0).forGetter(Data::maxZ),
+				Codec.INT.optionalFieldOf("centerX", 0).forGetter(Data::centerX),
+				Codec.INT.optionalFieldOf("centerY", 0).forGetter(Data::centerY),
+				Codec.INT.optionalFieldOf("centerZ", 0).forGetter(Data::centerZ),
+				Codec.INT.optionalFieldOf("radius", 0).forGetter(Data::radius))
+			.apply(instance, Data::new));
     }
 
-    public static @Nullable FortronProtectionRegion load(long projectorId, CompoundTag tag) {
-	ProjectionType type;
+    public Data toData() {
+	return new Data(type, minX, minY, minZ, maxX, maxY, maxZ, centerX, centerY, centerZ, radius);
+    }
 
-	try {
-	    type = ProjectionType.valueOf(tag.getString("type"));
-	} catch (IllegalArgumentException exception) {
+    public static @Nullable FortronProtectionRegion fromData(long projectorId, @Nullable Data data) {
+	if (data == null)
 	    return null;
-	}
 
-	if (type == ProjectionType.CUBE) {
-	    return cube(projectorId, tag.getInt("minX"), tag.getInt("minY"), tag.getInt("minZ"), tag.getInt("maxX"),
-		    tag.getInt("maxY"), tag.getInt("maxZ"));
-	}
+	BlockPos center = new BlockPos(data.centerX(), data.centerY(), data.centerZ());
 
-	BlockPos center = new BlockPos(tag.getInt("centerX"), tag.getInt("centerY"), tag.getInt("centerZ"));
-
-	int radius = tag.getInt("radius");
-
-	return switch (type) {
-	case SPHERE -> sphere(projectorId, center, radius);
-	case HEMISPHERE -> hemisphere(projectorId, center, radius);
-	case PYRAMID -> pyramid(projectorId, center, radius);
+	return switch (data.type()) {
+	case CUBE -> cube(projectorId, data.minX(), data.minY(), data.minZ(), data.maxX(), data.maxY(), data.maxZ());
+	case SPHERE -> sphere(projectorId, center, data.radius());
+	case HEMISPHERE -> hemisphere(projectorId, center, data.radius());
+	case PYRAMID -> pyramid(projectorId, center, data.radius());
 	default -> null;
 	};
     }

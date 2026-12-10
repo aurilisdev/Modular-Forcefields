@@ -11,15 +11,17 @@ import modularforcefields.client.screen.ScreenInterdictionMatrix;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import modularforcefields.registers.ModularForcefieldsMenuTypes;
 import modularforcefields.registers.ModularForcefieldsTiles;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import voltaic.client.guidebook.ScreenGuidebook;
 import voltaic.client.misc.SWBFClientExtensions;
 import voltaic.common.fluid.SimpleWaterBasedFluidType;
@@ -27,26 +29,31 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = ModularForcefields.ID, value = { Dist.CLIENT })
 public class MFFSClientRegister {
-    // 1.21.4: the model loader no longer carries a "variant", so standalone models
-    // are
-    // registered and looked up by plain ResourceLocation and ModelResourceLocation
-    // .standalone(...) is gone. Renderers must use
-    // ModelManager.getStandaloneModel(...)
-    // rather than getModel(...) - same change as Nuclear Science's port.
-    public static final ResourceLocation MODEL_PREVIEWCUBE = ModularForcefields.rl("block/previewcube");
-    public static final ResourceLocation MODEL_PREVIEWSPHERE = ModularForcefields.rl("block/previewsphere");
-    public static final ResourceLocation MODEL_PREVIEWHALFSPHERE = ModularForcefields.rl("block/previewhalfsphere");
-    public static final ResourceLocation MODEL_PREVIEWPYRAMID = ModularForcefields.rl("block/previewpyramid");
-    public static final ResourceLocation MODEL_FIELDFORTRON = ModularForcefields
-	    .rl("block/fortronfieldprojector_fortron");
+    // 1.21.5: standalone models are declared as identity-compared
+    // StandaloneModelKey<T>
+    // instances and baked by a StandaloneModelBaker registered in
+    // ModelEvent.RegisterStandalone
+    // (ModelEvent.RegisterAdditional no longer exists). Renderers must look the
+    // model up with
+    // the very same key instance - see ModelManager.getStandaloneModel(...).
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWCUBE = new StandaloneModelKey<>(
+	    ModularForcefields.rl("block/previewcube"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWSPHERE = new StandaloneModelKey<>(
+	    ModularForcefields.rl("block/previewsphere"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWHALFSPHERE = new StandaloneModelKey<>(
+	    ModularForcefields.rl("block/previewhalfsphere"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWPYRAMID = new StandaloneModelKey<>(
+	    ModularForcefields.rl("block/previewpyramid"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FIELDFORTRON = new StandaloneModelKey<>(
+	    ModularForcefields.rl("block/fortronfieldprojector_fortron"));
 
     @SubscribeEvent
-    public static void onModelEvent(ModelEvent.RegisterAdditional event) {
-	event.register(MODEL_PREVIEWCUBE);
-	event.register(MODEL_PREVIEWSPHERE);
-	event.register(MODEL_PREVIEWHALFSPHERE);
-	event.register(MODEL_PREVIEWPYRAMID);
-	event.register(MODEL_FIELDFORTRON);
+    public static void onModelEvent(RegisterStandalone event) {
+	event.register(MODEL_PREVIEWCUBE, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_PREVIEWSPHERE, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_PREVIEWHALFSPHERE, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_PREVIEWPYRAMID, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_FIELDFORTRON, StandaloneModelBaker.simpleModelWrapper());
     }
 
     @SubscribeEvent

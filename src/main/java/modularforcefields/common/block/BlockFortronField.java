@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -91,7 +92,13 @@ public class BlockFortronField extends Block {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    // 1.21.5 added an InsideBlockEffectApplier parameter so blocks can report which
+    // effects they
+    // applied; this field only hurts living entities directly, so the applier is
+    // unused (same as
+    // Volt's GenericEntityBlock and ED's BlockRawOre).
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+	    InsideBlockEffectApplier effectApplier) {
 	if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof LivingEntity living))
 	    return;
 

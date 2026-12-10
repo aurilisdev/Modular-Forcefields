@@ -19,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Monster;
@@ -184,19 +185,28 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 	if (handler == null)
 	    return;
 
-	List<ItemStack> stacks = player.getInventory().items;
+	// 1.21.5: Inventory#items, #armor and #offhand became private. The main
+	// inventory is still
+	// reachable as the live list through getNonEquipmentItems(), so the
+	// slot-for-slot
+	// confiscation is unchanged; worn equipment now lives in EntityEquipment and
+	// has to be
+	// read and written one EquipmentSlot at a time (feet, legs, chest, helmet,
+	// offhand - the
+	// order and content of the old armor/offhand lists).
+	List<ItemStack> stacks = player.getInventory().getNonEquipmentItems();
 	for (int index = 0; index < stacks.size(); index++) {
 	    stacks.set(index, addItemToItemHandler(stacks.get(index), handler));
 	}
-	stacks = player.getInventory().armor;
-	for (int index = 0; index < stacks.size(); index++) {
-	    stacks.set(index, addItemToItemHandler(stacks.get(index), handler));
-	}
-	stacks = player.getInventory().offhand;
-	for (int index = 0; index < stacks.size(); index++) {
-	    stacks.set(index, addItemToItemHandler(stacks.get(index), handler));
+	for (EquipmentSlot slot : confiscationSlots()) {
+	    player.setItemSlot(slot, addItemToItemHandler(player.getItemBySlot(slot), handler));
 	}
 	player.getInventory().setChanged();
+    }
+
+    private static EquipmentSlot[] confiscationSlots() {
+	return new EquipmentSlot[] { EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD,
+		EquipmentSlot.OFFHAND };
     }
 
     private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
@@ -308,7 +318,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     }
 
     public int getMaxFortron() {
-	return (int) Math.min(Integer.MAX_VALUE, (long) getFortronUse() * 40L + BASEENERGY * 100L);
+	return (int) Math.min(Integer.MAX_VALUE, getFortronUse() * 40L + BASEENERGY * 100L);
     }
 
     public int getFortronUse() {
