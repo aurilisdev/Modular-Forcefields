@@ -2,12 +2,14 @@ package modularforcefields.client;
 
 import modularforcefields.ModularForcefields;
 import modularforcefields.client.guidebook.ModuleMFFS;
+import modularforcefields.client.render.BlockColorFortronField;
 import modularforcefields.client.render.tile.RenderFieldProjector;
 import modularforcefields.client.screen.ScreenBiometricIdentifier;
 import modularforcefields.client.screen.ScreenCoercionDeriver;
 import modularforcefields.client.screen.ScreenFortronCapacitor;
 import modularforcefields.client.screen.ScreenFortronFieldProjector;
 import modularforcefields.client.screen.ScreenInterdictionMatrix;
+import modularforcefields.registers.ModularForcefieldsBlocks;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import modularforcefields.registers.ModularForcefieldsMenuTypes;
 import modularforcefields.registers.ModularForcefieldsTiles;
@@ -18,9 +20,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import voltaic.client.guidebook.ScreenGuidebook;
 import voltaic.client.misc.SWBFClientExtensions;
@@ -29,31 +32,48 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = ModularForcefields.ID, value = { Dist.CLIENT })
 public class MFFSClientRegister {
-    // 1.21.5: standalone models are declared as identity-compared
+    // Decorative models that no blockstate refers to. MC 1.21.8 compares
     // StandaloneModelKey<T>
-    // instances and baked by a StandaloneModelBaker registered in
-    // ModelEvent.RegisterStandalone
-    // (ModelEvent.RegisterAdditional no longer exists). Renderers must look the
-    // model up with
-    // the very same key instance - see ModelManager.getStandaloneModel(...).
+    // by identity, so these fields have to be the very instances used both for
+    // registration and for lookup - rebuilding one at the call site silently
+    // resolves to nothing. The key takes a ModelDebugName lambda now (a plain
+    // ResourceLocation no longer converts), and NeoForge ships the unbaker, so
+    // SimpleUnbakedStandaloneModel.simpleModelWrapper(modelId) replaces the old
+    // parameterless StandaloneModelBaker.simpleModelWrapper().
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWCUBE = new StandaloneModelKey<>(
-	    ModularForcefields.rl("block/previewcube"));
+	    () -> ModularForcefields.rl("block/previewcube").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWSPHERE = new StandaloneModelKey<>(
-	    ModularForcefields.rl("block/previewsphere"));
+	    () -> ModularForcefields.rl("block/previewsphere").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWHALFSPHERE = new StandaloneModelKey<>(
-	    ModularForcefields.rl("block/previewhalfsphere"));
+	    () -> ModularForcefields.rl("block/previewhalfsphere").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWPYRAMID = new StandaloneModelKey<>(
-	    ModularForcefields.rl("block/previewpyramid"));
+	    () -> ModularForcefields.rl("block/previewpyramid").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FIELDFORTRON = new StandaloneModelKey<>(
-	    ModularForcefields.rl("block/fortronfieldprojector_fortron"));
+	    () -> ModularForcefields.rl("block/fortronfieldprojector_fortron").toString());
 
     @SubscribeEvent
     public static void onModelEvent(RegisterStandalone event) {
-	event.register(MODEL_PREVIEWCUBE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_PREVIEWSPHERE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_PREVIEWHALFSPHERE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_PREVIEWPYRAMID, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_FIELDFORTRON, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_PREVIEWCUBE,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(ModularForcefields.rl("block/previewcube")));
+	event.register(MODEL_PREVIEWSPHERE,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(ModularForcefields.rl("block/previewsphere")));
+	event.register(MODEL_PREVIEWHALFSPHERE,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(ModularForcefields.rl("block/previewhalfsphere")));
+	event.register(MODEL_PREVIEWPYRAMID,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(ModularForcefields.rl("block/previewpyramid")));
+	event.register(MODEL_FIELDFORTRON, SimpleUnbakedStandaloneModel
+		.simpleModelWrapper(ModularForcefields.rl("block/fortronfieldprojector_fortron")));
+    }
+
+    // Moved here from the common ModularForcefields mod class: the tint resolver
+    // implements the
+    // client-only BlockColor, and 1.21.8 stopped stripping @OnlyIn members at
+    // runtime, so a
+    // dedicated server reflecting over the mod class would fail to load the whole
+    // mod.
+    @SubscribeEvent
+    public static void onColorEvent(RegisterColorHandlersEvent.Block event) {
+	event.register(new BlockColorFortronField(), ModularForcefieldsBlocks.BLOCK_FORTRONFIELD.get());
     }
 
     @SubscribeEvent

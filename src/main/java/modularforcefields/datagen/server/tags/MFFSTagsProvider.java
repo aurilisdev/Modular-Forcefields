@@ -18,7 +18,12 @@ public class MFFSTagsProvider {
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	MFFSBlockTagsProvider blockProvider = new MFFSBlockTagsProvider(output, lookupProvider);
 	event.addProvider(blockProvider);
-	event.addProvider(new MFFSItemTagsProvider(output, lookupProvider, blockProvider));
+	// 1.21.8: NeoForge's ItemTagsProvider resolves the block-tag side on its own,
+	// so the block
+	// provider is no longer threaded into the item provider. Registering it first
+	// keeps the historical
+	// ordering.
+	event.addProvider(new MFFSItemTagsProvider(output, lookupProvider));
     }
 
 }

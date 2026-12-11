@@ -37,7 +37,7 @@ public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronF
 	addComponent(new ScreenComponentMultiLabel(0, 0, matrixStack -> {
 	    if (container.getSafeHost().orElse(null) instanceof TileFortronFieldProjector projector) {
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.linked", projector.getConnections()), 25,
-			115, 4210752, false);
+			115, 0xFF404040, false);
 
 		matrixStack.drawString(font,
 			MFFSTextUtils
@@ -45,13 +45,13 @@ public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronF
 					ChatFormatter.getChatDisplayShort(
 						(int) (projector.getFortronUse() / 1000.0 * 20), DisplayUnits.BUCKETS))
 				.append(" / s"),
-			25, 105, 4210752, false);
+			25, 105, 0xFF404040, false);
 
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.frequency", projector.getFrequency()), 25,
-			95, 4210752, false);
+			95, 0xFF404040, false);
 
 		matrixStack.drawString(font, MFFSTextUtils.gui("fieldprojector.status", projector.getStatus().name()),
-			8, 130, 4210752, false);
+			8, 130, 0xFF404040, false);
 
 		double maxHealth = MFFSConfig.getInstance().FORTRONFIELD_MAXHEALTH.getAsDouble();
 		double currentHealth = Math.max(0.0, Math.min(projector.health.getValue(), maxHealth));
@@ -74,8 +74,8 @@ public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronF
 		matrixStack.fill(barX + barWidth - 1, barY, barX + barWidth, barY + barHeight, 0xFF555555);
 
 		matrixStack.drawString(font,
-			Component.literal(String.format("%.0f / %.0f HP", currentHealth, maxHealth)), 25, 156, 4210752,
-			false);
+			Component.literal(String.format("%.0f / %.0f HP", currentHealth, maxHealth)), 25, 156,
+			0xFF404040, false);
 	    }
 	}));
 	imageHeight += 93;

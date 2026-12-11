@@ -1,6 +1,5 @@
 package modularforcefields.client.render.tile;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import modularforcefields.client.MFFSClientRegister;
@@ -13,6 +12,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -24,6 +25,22 @@ import voltaic.prefab.utilities.math.Color;
 import voltaic.prefab.utilities.math.MathUtils;
 
 public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldProjector> {
+
+    // TODO(1.21.8-open-question): RenderType.translucent() returned the static
+    // TRANSLUCENT field
+    // (terrain pipeline + mipmapped block sheet + TRANSLUCENT_TARGET), and that
+    // field is gone in
+    // 1.21.8 - there is no static translucent RenderType at all and Sheets exposes
+    // no translucent
+    // *block* sheet. Using the same replacement Electrodynamics and Nuclear Science
+    // settled on:
+    // vanilla's SkullBlockRenderer draws a translucent block-entity buffer with
+    // exactly this type,
+    // so it is proven to work during the BER pass. Differences from 1.21.5: entity
+    // pipeline instead
+    // of terrain, no mipmapping on the block sheet, MAIN_TARGET output. Visual
+    // parity NOT verified.
+    private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
 
     public RenderFieldProjector(BlockEntityRendererProvider.Context context) {
 	super(context);
@@ -53,16 +70,25 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 		    .getStandaloneModel(MFFSClientRegister.MODEL_FIELDFORTRON);
 
 	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
-		RenderSystem.setShaderColor(color.rFloat(), color.gFloat(), color.bFloat(), 1);
+		// TODO(1.21.8-behaviour-change): RenderSystem.setShaderColor(float, float,
+		// float, float) was
+		// removed from blaze3d in 1.21.8 with no replacement - RenderSystem keeps only
+		// setShaderTexture,
+		// setShaderFog and setShaderLights. The FABULOUS extra pass therefore no longer
+		// tints the dye
+		// colour; it draws in the model's own texture colours. The per-quad path below
+		// is unaffected
+		// because putBulkData already receives r/g/b explicitly, so the visible field
+		// colour survives.
 		poseStack.pushPose();
 		poseStack.translate(0.5, 0.5, 0.5);
-		RenderingUtils.renderModel(shape, RenderType.translucent(), poseStack, bufferIn, combinedLightIn,
+		RenderingUtils.renderModel(shape, ChunkSectionLayer.TRANSLUCENT, poseStack, bufferIn, combinedLightIn,
 			combinedOverlayIn);
 	    } else {
 		poseStack.pushPose();
 	    }
 	    for (BakedQuad quad : shape.getQuads(null)) {
-		bufferIn.getBuffer(RenderType.translucent()).putBulkData(poseStack.last(), quad, color.rFloat(),
+		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
 			color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
 	    }
 
@@ -93,16 +119,18 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 		poseStack.scale(0.25f, 0.25f, 0.25f);
 		poseStack.mulPose(MathUtils.rotQuaternionDeg(rotX, rotY, rotZ));
 		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
-		    RenderingUtils.renderModel(ibakedmodel, RenderType.translucent(), poseStack, bufferIn,
+		    RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.TRANSLUCENT, poseStack, bufferIn,
 			    combinedLightIn, combinedOverlayIn);
 		}
 		for (BakedQuad quad : ibakedmodel.getQuads(null)) {
-		    bufferIn.getBuffer(RenderType.translucent()).putBulkData(poseStack.last(), quad, color.rFloat(),
+		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
 			    color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
 		}
 	    }
 
 	}
-	RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+	// The matching RenderSystem.setShaderColor(1, 1, 1, 1) reset is gone - see the
+	// TODO above; there is
+	// no global shader-colour state left to reset.
     }
 }

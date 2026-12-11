@@ -105,9 +105,15 @@ public class FortronBeamRenderer {
 	});
     }
 
+    // 1.21.8: RenderLevelStageEvent is abstract - it has no getStage(), no Stage
+    // enum and no
+    // getProjectionMatrix(). Each render stage is now its own subclass, so the
+    // stage filter becomes
+    // the handler parameter type (same dispatch Electrodynamics and Nuclear Science
+    // use).
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent event) {
-	if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || BEAMS.isEmpty())
+    public static void onRenderLevel(RenderLevelStageEvent.AfterParticles event) {
+	if (BEAMS.isEmpty())
 	    return;
 	Minecraft mc = Minecraft.getInstance();
 	Vec3 cam = event.getCamera().getPosition();

@@ -5,30 +5,65 @@
       "y": 90
     },
     "facing=east,lit=true": {
-      "model": "modularforcefields:block/coercionderiveron",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "modularforcefields:block/coercionderiveron",
+          "y": 90
+        },
+        {
+          "model": "modularforcefields:block/coercionderiveron_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=north,lit=false": {
       "model": "modularforcefields:block/coercionderiver"
     },
     "facing=north,lit=true": {
-      "model": "modularforcefields:block/coercionderiveron"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "modularforcefields:block/coercionderiveron"
+        },
+        {
+          "model": "modularforcefields:block/coercionderiveron_translucent"
+        }
+      ]
     },
     "facing=south,lit=false": {
       "model": "modularforcefields:block/coercionderiver",
       "y": 180
     },
     "facing=south,lit=true": {
-      "model": "modularforcefields:block/coercionderiveron",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "modularforcefields:block/coercionderiveron",
+          "y": 180
+        },
+        {
+          "model": "modularforcefields:block/coercionderiveron_translucent",
+          "y": 180
+        }
+      ]
     },
     "facing=west,lit=false": {
       "model": "modularforcefields:block/coercionderiver",
       "y": 270
     },
     "facing=west,lit=true": {
-      "model": "modularforcefields:block/coercionderiveron",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "modularforcefields:block/coercionderiveron",
+          "y": 270
+        },
+        {
+          "model": "modularforcefields:block/coercionderiveron_translucent",
+          "y": 270
+        }
+      ]
     }
   }
 }

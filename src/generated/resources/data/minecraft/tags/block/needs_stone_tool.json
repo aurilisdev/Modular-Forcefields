@@ -1,9 +1,9 @@
 {
   "values": [
-    "modularforcefields:coercionderiver",
     "modularforcefields:fortronfieldprojector",
-    "modularforcefields:interdictionmatrix",
+    "modularforcefields:biometricidentifier",
+    "modularforcefields:coercionderiver",
     "modularforcefields:fortroncapacitor",
-    "modularforcefields:biometricidentifier"
+    "modularforcefields:interdictionmatrix"
   ]
 }

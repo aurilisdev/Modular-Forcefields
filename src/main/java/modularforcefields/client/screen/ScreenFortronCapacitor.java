@@ -31,11 +31,11 @@ public class ScreenFortronCapacitor extends GenericScreen<ContainerFortronCapaci
 	    if (container.getSafeHost().orElse(null) instanceof TileFortronCapacitor capacitor) {
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.transfer", ChatFormatter
 			.getChatDisplayShort((int) (capacitor.getTransfer() / 1000.0 * 20), DisplayUnits.BUCKETS)
-			.append(" / s")), 25, 45, 4210752, false);
+			.append(" / s")), 25, 45, 0xFF404040, false);
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.linked", capacitor.getConnections()), 25,
-			55, 4210752, false);
+			55, 0xFF404040, false);
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.frequency", capacitor.getFrequency()), 25,
-			35, 4210752, false);
+			35, 0xFF404040, false);
 	    }
 	}));
 	imageHeight += 40;

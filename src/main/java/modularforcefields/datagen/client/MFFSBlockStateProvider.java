@@ -16,6 +16,7 @@ public class MFFSBlockStateProvider extends BaseBlockstateProvider {
     // one.
     public MFFSBlockStateProvider(PackOutput output) {
 	super(output, ModularForcefields.ID);
+	models.layeredBlockModels("coercionderiveron", "fortroncapacitoron", "interdictionmatrixon");
     }
 
     @Override

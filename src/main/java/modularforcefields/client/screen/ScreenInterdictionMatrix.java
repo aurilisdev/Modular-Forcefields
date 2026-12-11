@@ -32,11 +32,11 @@ public class ScreenInterdictionMatrix extends GenericScreen<ContainerInterdictio
 			MFFSTextUtils.gui("fortrondevice.transfer", ChatFormatter
 				.getChatDisplayShort((int) (matrix.getFortronUse() / 1000.0 * 20), DisplayUnits.BUCKETS)
 				.append(" / s")),
-			25, 105, 4210752, false);
+			25, 105, 0xFF404040, false);
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.linked", matrix.getConnections()), 25, 95,
-			4210752, false);
+			0xFF404040, false);
 		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.frequency", matrix.getFrequency()), 25,
-			85, 4210752, false);
+			85, 0xFF404040, false);
 	    }
 	}));
 	imageHeight += 51;
