@@ -20,6 +20,7 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentContainerProvider;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
+import voltaic.api.fluid.PropertyFluidTank;
 
 public class TileFortronCapacitor extends TileFortronConnective {
     public static final HashSet<SubtypeModule> VALIDMODULES = Sets.newHashSet(SubtypeModule.upgradespeed,
@@ -29,6 +30,7 @@ public class TileFortronCapacitor extends TileFortronConnective {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortron", 0));
     public SingleProperty<Integer> fortronCapacity = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortronCapacity", 0));
+    public PropertyFluidTank fortronTank = new PropertyFluidTank(fortronCapacity.getValue(), this, "fortron");
 
     public TileFortronCapacitor(BlockPos pos, BlockState state) {
 	super(ModularForcefieldsTiles.TILE_FORTRONCAPACITOR.get(), pos, state);
@@ -44,6 +46,7 @@ public class TileFortronCapacitor extends TileFortronConnective {
     @Override
     protected void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
+	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    onInventoryChange(requireComponent(IComponentType.Inventory), 0);
 	    boolean isLit = getBlockState().getValue(VoltaicBlockStates.LIT);

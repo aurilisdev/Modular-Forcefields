@@ -24,6 +24,7 @@ import voltaic.prefab.tile.components.type.ComponentElectrodynamic;
 import voltaic.prefab.tile.components.type.ComponentForgeEnergy;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.prefab.utilities.object.TransferPack;
 
@@ -35,6 +36,7 @@ public class TileCoercionDeriver extends TileFortronConnective {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortron", 0));
     public SingleProperty<Integer> fortronCapacity = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortronCapacity", 0));
+    public PropertyFluidTank fortronTank = new PropertyFluidTank(fortronCapacity.getValue(), this, "fortron");
 
     public TileCoercionDeriver(BlockPos pos, BlockState state) {
 	super(ModularForcefieldsTiles.TILE_COERCIONDERIVER.get(), pos, state);
@@ -54,6 +56,7 @@ public class TileCoercionDeriver extends TileFortronConnective {
     @Override
     protected void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
+	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    onInventoryChange(requireComponent(IComponentType.Inventory), 0);
 	    boolean isLit = getBlockState().getValue(VoltaicBlockStates.LIT);

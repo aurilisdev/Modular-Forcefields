@@ -8,6 +8,7 @@ import java.util.function.Predicate;
 
 import modularforcefields.common.item.subtype.SubtypeModule;
 import modularforcefields.common.packet.PacketFortronBeam;
+import modularforcefields.registers.ModularForcefieldsFluids;
 import modularforcefields.registers.ModularForcefieldsItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,8 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.utilities.WorldUtils;
+import net.neoforged.neoforge.fluids.FluidStack;
+import voltaic.api.fluid.PropertyFluidTank;
 
 public class TileFortronConnective extends GenericTile {
 
@@ -149,6 +152,21 @@ public class TileFortronConnective extends GenericTile {
     }
 
     protected void tickServer(Level level, ComponentTickable tickable) {
+    }
+
+    // Mirrors a device's integer fortron reserve into its synced fluid tank so the client
+    // fluid gauge can render it. The 1.21.8 gauges built a transient FluidTank per render;
+    // the 1.21.11 prefab gauge requires a tile-owned PropertyFluidTank instead, so each
+    // device keeps one and this helper aligns it with the stored integer. Guarded on
+    // capacity and amount so idle devices do not re-sync every tick.
+    protected void mirrorFortronTank(PropertyFluidTank tank, int stored, int capacity) {
+	if (tank.getCapacity() != capacity) {
+	    tank.setCapacity(capacity);
+	}
+	if (tank.getFluidAmount() != stored) {
+	    tank.setFluid(stored > 0 ? new FluidStack(ModularForcefieldsFluids.FLUID_FORTRON.get(), stored)
+		    : FluidStack.EMPTY);
+	}
     }
 
     public int getFrequency() {

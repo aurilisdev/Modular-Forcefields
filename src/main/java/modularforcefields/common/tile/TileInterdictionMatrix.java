@@ -38,7 +38,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
@@ -46,6 +48,7 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentContainerProvider;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
+import voltaic.api.fluid.PropertyFluidTank;
 
 @EventBusSubscriber(modid = ModularForcefields.ID)
 public class TileInterdictionMatrix extends TileFortronConnective {
@@ -59,6 +62,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "scaleEnergy", 0));
     public SingleProperty<Integer> fortronCapacity = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortronCapacity", 0));
+    public PropertyFluidTank fortronTank = new PropertyFluidTank(fortronCapacity.getValue(), this, "fortron");
     public int radius;
     public boolean running;
     public boolean antispawn;
@@ -89,6 +93,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     @Override
     protected void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
+	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    fortronCapacity.setValue(getMaxFortron());
 	    fortron.setValue(Mth.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
@@ -180,7 +185,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 	if (above == null)
 	    return;
 
-	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+	ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, above.getBlockPos(),
 		above.getBlockState(), above, Direction.DOWN);
 	if (handler == null)
 	    return;
@@ -209,10 +214,17 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 		EquipmentSlot.OFFHAND };
     }
 
-    private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
+    private static ItemStack addItemToItemHandler(ItemStack item, ResourceHandler<ItemResource> handler) {
 	ItemStack remainder = item.copy();
-	for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
-	    remainder = handler.insertItem(slot, remainder, false);
+	for (int slot = 0; slot < handler.size() && !remainder.isEmpty(); slot++) {
+	    ItemResource resource = ItemResource.of(remainder);
+	    int amount = remainder.getCount();
+	    int inserted;
+	    try (Transaction transaction = Transaction.openRoot()) {
+		inserted = handler.insert(slot, resource, amount, transaction);
+		transaction.commit();
+	    }
+	    remainder.shrink(inserted);
 	}
 	return remainder;
     }

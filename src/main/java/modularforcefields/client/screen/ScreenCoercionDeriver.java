@@ -6,8 +6,6 @@ import modularforcefields.prefab.utils.MFFSTextUtils;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.screen.GenericScreen;
@@ -21,12 +19,7 @@ public class ScreenCoercionDeriver extends GenericScreen<ContainerCoercionDerive
 	super(container, playerInventory, title);
 	addComponent(new ScreenComponentFluidGauge(() -> {
 	    TileCoercionDeriver deriver = container.getSafeHost().orElse(null);
-	    if (deriver != null) {
-		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
-		tank.setFluid(new FluidStack(ModularForcefieldsFluids.FLUID_FORTRON, deriver.fortron.getValue()));
-		return tank;
-	    }
-	    return null;
+	    return deriver != null ? deriver.fortronTank : null;
 	}, 8, 27));
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2)
 		.wattage(electro -> electro.getHolder() instanceof TileCoercionDeriver deriver

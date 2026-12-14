@@ -1,0 +1,372 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava FAILED
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:56: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+	event.register(MODEL_PREVIEWCUBE,
+	     ^
+  Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+  Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+  Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:58: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+	event.register(MODEL_PREVIEWSPHERE,
+	     ^
+  Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+  Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+  Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:60: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+	event.register(MODEL_PREVIEWHALFSPHERE,
+	     ^
+  Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+  Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+  Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:62: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+	event.register(MODEL_PREVIEWPYRAMID,
+	     ^
+  Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+  Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+  Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:64: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+	event.register(MODEL_FIELDFORTRON, SimpleUnbakedStandaloneModel
+	     ^
+  Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+  Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+  Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:92: Fehler: Inkompatible Typen: float kann nicht in float[] konvertiert werden
+		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
+		                                                                                      ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:127: Fehler: Inkompatible Typen: float kann nicht in float[] konvertiert werden
+		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
+		                                                                                          ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Fehler: Symbol nicht gefunden
+	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+	                                                           ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:384: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	    for (int i = 0; i < handler.getSlots(); i++) {
+	                               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:386: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+		ItemStack stack = handler.getStackInSlot(i);
+		                         ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Fehler: Symbol nicht gefunden
+		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+		                                                       ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:437: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+		    for (int targetIndex = 0; targetIndex < handler.getSlots(); targetIndex++) {
+		                                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:439: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+			ItemStack remainder = handler.insertItem(targetIndex, item.copy(), false);
+			                             ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:27: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:26: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:33: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:25: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+	^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Fehler: Symbol nicht gefunden
+	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+	                                                       ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:212: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+    private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
+                                                                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:214: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+	                                 ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:215: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	    remainder = handler.insertItem(slot, remainder, false);
+	                       ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:94: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:119: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:125: Fehler: Methode onDestroyedByPlayer in Schnittstelle IBlockExtension kann nicht auf die angegebenen Typen angewendet werden.
+	return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+	            ^
+  Erforderlich: BlockState,Level,BlockPos,Player,ItemStack,boolean,FluidState
+  Ermittelt:    BlockState,Level,BlockPos,Player,boolean,FluidState
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\item\ItemFortronFrequencyCard.java:28: Fehler: isClientSide hat private-Zugriff in Level
+	if (!player.level().isClientSide) {
+	                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:31: Fehler: Symbol nicht gefunden
+	if (FMLEnvironment.dist == Dist.CLIENT) {
+	                  ^
+  Symbol: Variable dist
+  Ort: Klasse FMLEnvironment
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:23: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+	                                          ^
+  Symbol: Variable FluidHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:27: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+	                                          ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:29: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
+	                                          ^
+  Symbol: Variable EnergyStorage
+  Ort: Klasse Capabilities
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+Hinweis: Einige Meldungen wurden vereinfacht. Wiederholen Sie die Kompilierung mit -Xdiags:verbose, um die vollständige Ausgabe abzurufen
+22 Fehler
+18 Warnungen
+
+[Incubating] Problems report is available at: file:///C:/Users/Bruker/Desktop/Modding%201.21/Modular-Forcefields/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:56: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+  	event.register(MODEL_PREVIEWCUBE,
+  	     ^
+    Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+    Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+    Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+    Dabei ist T eine Typvariable:
+      T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:58: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+  	event.register(MODEL_PREVIEWSPHERE,
+  	     ^
+    Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+    Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+    Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+    Dabei ist T eine Typvariable:
+      T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:60: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+  	event.register(MODEL_PREVIEWHALFSPHERE,
+  	     ^
+    Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+    Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+    Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+    Dabei ist T eine Typvariable:
+      T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:62: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+  	event.register(MODEL_PREVIEWPYRAMID,
+  	     ^
+    Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+    Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+    Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+    Dabei ist T eine Typvariable:
+      T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\MFFSClientRegister.java:64: Fehler: Methode register in Klasse RegisterStandalone kann nicht auf die angegebenen Typen angewendet werden.
+  	event.register(MODEL_FIELDFORTRON, SimpleUnbakedStandaloneModel
+  	     ^
+    Erforderlich: StandaloneModelKey<T>,UnbakedStandaloneModel<T>
+    Ermittelt:    StandaloneModelKey<SimpleModelWrapper>,SimpleUnbakedStandaloneModel<BlockModelPart>
+    Grund: Inferenzvariable T hat inkompatible Gleichheits-Constraints BlockModelPart,SimpleModelWrapper
+    Dabei ist T eine Typvariable:
+      T erweitert Object, deklariert in Methode <T>register(StandaloneModelKey<T>,UnbakedStandaloneModel<T>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:125: Fehler: Methode onDestroyedByPlayer in Schnittstelle IBlockExtension kann nicht auf die angegebenen Typen angewendet werden.
+  	return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+  	            ^
+    Erforderlich: BlockState,Level,BlockPos,Player,ItemStack,boolean,FluidState
+    Ermittelt:    BlockState,Level,BlockPos,Player,boolean,FluidState
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:92: Fehler: Inkompatible Typen: float kann nicht in float[] konvertiert werden
+  		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
+  		                                                                                      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:127: Fehler: Inkompatible Typen: float kann nicht in float[] konvertiert werden
+  		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
+  		                                                                                          ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:27: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:26: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:33: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:25: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Fehler: Symbol nicht gefunden
+  	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  	                                                           ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Fehler: Symbol nicht gefunden
+  		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  		                                                       ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Fehler: Symbol nicht gefunden
+  	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+  	                                                       ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:31: Fehler: Symbol nicht gefunden
+  	if (FMLEnvironment.dist == Dist.CLIENT) {
+  	                  ^
+    Symbol: Variable dist
+    Ort: Klasse FMLEnvironment
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:23: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+  	                                          ^
+    Symbol: Variable FluidHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:27: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+  	                                          ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:29: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
+  	                                          ^
+    Symbol: Variable EnergyStorage
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\item\ItemFortronFrequencyCard.java:28: Fehler: isClientSide hat private-Zugriff in Level
+  	if (!player.level().isClientSide) {
+  	                   ^
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+  Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:94: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:119: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:384: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	    for (int i = 0; i < handler.getSlots(); i++) {
+  	                               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:386: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  		ItemStack stack = handler.getStackInSlot(i);
+  		                         ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:437: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  		    for (int targetIndex = 0; targetIndex < handler.getSlots(); targetIndex++) {
+  		                                                   ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:439: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  			ItemStack remainder = handler.insertItem(targetIndex, item.copy(), false);
+  			                             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+  	^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:212: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+      private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
+                                                                    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:214: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+  	                                 ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:215: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	    remainder = handler.insertItem(slot, remainder, false);
+  	                       ^
+  Hinweis: Einige Meldungen wurden vereinfacht. Wiederholen Sie die Kompilierung mit -Xdiags:verbose, um die vollständige Ausgabe abzurufen
+  Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+  22 Fehler
+  18 Warnungen
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2 actionable tasks: 1 executed, 1 up-to-date
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 7s

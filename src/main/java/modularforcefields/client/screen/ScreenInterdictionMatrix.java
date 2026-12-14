@@ -6,8 +6,6 @@ import modularforcefields.prefab.utils.MFFSTextUtils;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.screen.GenericScreen;
@@ -19,12 +17,7 @@ public class ScreenInterdictionMatrix extends GenericScreen<ContainerInterdictio
 	super(container, playerInventory, title);
 	addComponent(new ScreenComponentFluidGauge(() -> {
 	    TileInterdictionMatrix matrix = container.getSafeHost().orElse(null);
-	    if (matrix != null) {
-		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
-		tank.setFluid(new FluidStack(ModularForcefieldsFluids.FLUID_FORTRON, matrix.fortron.getValue()));
-		return tank;
-	    }
-	    return null;
+	    return matrix != null ? matrix.fortronTank : null;
 	}, 8, 60));
 	addComponent(new ScreenComponentMultiLabel(0, 0, matrixStack -> {
 	    if (container.getSafeHost().orElse(null) instanceof TileInterdictionMatrix matrix) {

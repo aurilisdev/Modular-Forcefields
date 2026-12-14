@@ -12,10 +12,12 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.common.settings.MFFSConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -116,18 +118,22 @@ public class FortronBeamRenderer {
 	if (BEAMS.isEmpty())
 	    return;
 	Minecraft mc = Minecraft.getInstance();
-	Vec3 cam = event.getCamera().getPosition();
-	float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+	Vec3 cam = mc.gameRenderer.getMainCamera().position();
+	float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 	// 1.21.4: InventoryMenu.BLOCK_ATLAS is gone; the block atlas location now lives
 	// on
 	// TextureAtlas (the same constant Voltaic and Electrodynamics use when they
 	// stitch
-	// the atlas). RenderType.entityTranslucentEmissive takes that ResourceLocation
+	// the atlas). RenderType.entityTranslucentEmissive takes that Identifier
 	// directly.
-	TextureAtlasSprite tintSprite = mc.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS)
+	// 1.21.11: getAtlasOrThrow is keyed by the atlas definition id (AtlasIds.BLOCKS =
+	// "minecraft:blocks"), not the legacy texture path TextureAtlas.LOCATION_BLOCKS, so the
+	// old constant now throws "Invalid atlas id". The renderType binding below still uses
+	// LOCATION_BLOCKS as a TextureManager texture path, which remains correct.
+	TextureAtlasSprite tintSprite = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 		.getSprite(ModularForcefields.rl("block/fluid/fortroncolourless"));
 	MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+	RenderType renderType = RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
 	VertexConsumer consumer = buffers.getBuffer(renderType);
 	PoseStack stack = event.getPoseStack();
 	stack.pushPose();

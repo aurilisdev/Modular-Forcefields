@@ -25,7 +25,7 @@ public class ItemFortronFrequencyCard extends ItemVoltaic {
     }
 
     public void onUsage(Player player, ItemStack stack) {
-	if (!player.level().isClientSide) {
+	if (!player.level().isClientSide()) {
 	    int freq = stack.getOrDefault(ModularForcefieldsDataComponentTypes.FREQUENCY, 0);
 	    if (player.isShiftKeyDown()) {
 		freq--;

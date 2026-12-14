@@ -9,13 +9,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -42,7 +43,7 @@ public class BlockFortronField extends Block {
     // the
     // super call, which means taking it as a constructor parameter (the Voltaic
     // convention - see GenericMachineBlock/BlockMultiSubnode).
-    public BlockFortronField(ResourceLocation id) {
+    public BlockFortronField(Identifier id) {
 	super(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)).mapColor(MapColor.STONE)
 		.instrument(NoteBlockInstrument.BASEDRUM).strength(-1.0F, 3600000.0F).noOcclusion());
 	registerDefaultState(stateDefinition.any().setValue(COLOR, DyeColor.LIGHT_BLUE));
@@ -92,13 +93,12 @@ public class BlockFortronField extends Block {
     }
 
     @Override
-    // 1.21.5 added an InsideBlockEffectApplier parameter so blocks can report which
-    // effects they
-    // applied; this field only hurts living entities directly, so the applier is
-    // unused (same as
-    // Volt's GenericEntityBlock and ED's BlockRawOre).
+    // 1.21.5 added an InsideBlockEffectApplier parameter and a later release added a
+    // trailing boolean intersects flag; this field only hurts living entities directly,
+    // so both are
+    // unused (same as Volt's GenericEntityBlock and ED's BlockRawOre).
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
-	    InsideBlockEffectApplier effectApplier) {
+	    InsideBlockEffectApplier effectApplier, boolean intersects) {
 	if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof LivingEntity living))
 	    return;
 
@@ -117,12 +117,12 @@ public class BlockFortronField extends Block {
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
-	    FluidState fluid) {
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack,
+	    boolean willHarvest, FluidState fluid) {
 	if (level instanceof ServerLevel serverLevel && FortronFieldData.get(serverLevel).hasOwners(pos))
 	    return false;
 
-	return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+	return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
     }
 
     @Override

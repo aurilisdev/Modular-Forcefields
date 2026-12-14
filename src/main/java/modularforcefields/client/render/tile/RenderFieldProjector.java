@@ -5,11 +5,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import modularforcefields.client.MFFSClientRegister;
 import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.common.tile.projection.ProjectionType;
-import net.minecraft.client.GraphicsStatus;
+import net.minecraft.client.GraphicsPreset;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -40,7 +42,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
     // pipeline instead
     // of terrain, no mipmapping on the block sheet, MAIN_TARGET output. Visual
     // parity NOT verified.
-    private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+    private static final RenderType TRANSLUCENT_LAYER = RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
 
     public RenderFieldProjector(BlockEntityRendererProvider.Context context) {
 	super(context);
@@ -63,13 +65,13 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
 	Color color = new Color(dyeColor.getFireworkColor());
 
-	SimpleModelWrapper ibakedmodel = null;
+	BlockModelPart ibakedmodel = null;
 	if (tile.fortron.getValue() > 0) {
 
-	    SimpleModelWrapper shape = Minecraft.getInstance().getModelManager()
+	    BlockModelPart shape = Minecraft.getInstance().getModelManager()
 		    .getStandaloneModel(MFFSClientRegister.MODEL_FIELDFORTRON);
 
-	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+	    if (Minecraft.getInstance().options.graphicsPreset().get() == GraphicsPreset.FABULOUS) {
 		// TODO(1.21.8-behaviour-change): RenderSystem.setShaderColor(float, float,
 		// float, float) was
 		// removed from blaze3d in 1.21.8 with no replacement - RenderSystem keeps only
@@ -89,7 +91,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    }
 	    for (BakedQuad quad : shape.getQuads(null)) {
 		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
-			color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
+			color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn);
 	    }
 
 	    poseStack.popPose();
@@ -118,13 +120,13 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 		poseStack.translate(0.5, 1.25, 0.5);
 		poseStack.scale(0.25f, 0.25f, 0.25f);
 		poseStack.mulPose(MathUtils.rotQuaternionDeg(rotX, rotY, rotZ));
-		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+		if (Minecraft.getInstance().options.graphicsPreset().get() == GraphicsPreset.FABULOUS) {
 		    RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.TRANSLUCENT, poseStack, bufferIn,
 			    combinedLightIn, combinedOverlayIn);
 		}
 		for (BakedQuad quad : ibakedmodel.getQuads(null)) {
 		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
-			    color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn, true);
+			    color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn);
 		}
 	    }
 

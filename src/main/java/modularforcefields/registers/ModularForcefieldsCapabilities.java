@@ -20,13 +20,13 @@ public class ModularForcefieldsCapabilities {
 	ModularForcefieldsTiles.BLOCK_ENTITY_TYPES.getEntries().forEach(entry -> {
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getElectrodynamicCapability);
-	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+	    event.registerBlockEntity(Capabilities.Fluid.BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getFluidHandlerCapability);
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_GASHANDLER_BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getGasHandlerCapability);
-	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+	    event.registerBlockEntity(Capabilities.Item.BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getItemHandlerCapability);
-	    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
+	    event.registerBlockEntity(Capabilities.Energy.BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getForgeEnergyCapability);
 	});
 

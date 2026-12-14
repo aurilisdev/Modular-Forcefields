@@ -6,8 +6,6 @@ import modularforcefields.prefab.utils.MFFSTextUtils;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.screen.GenericScreen;
@@ -19,13 +17,7 @@ public class ScreenFortronCapacitor extends GenericScreen<ContainerFortronCapaci
 	super(container, playerInventory, title);
 	addComponent(new ScreenComponentFluidGauge(() -> {
 	    TileFortronCapacitor capacitor = container.getSafeHost().orElse(null);
-	    if (capacitor != null) {
-		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
-		tank.setFluid(new FluidStack(ModularForcefieldsFluids.FLUID_FORTRON,
-			capacitor.fortron.getValue().intValue()));
-		return tank;
-	    }
-	    return null;
+	    return capacitor != null ? capacitor.fortronTank : null;
 	}, 8, 27));
 	addComponent(new ScreenComponentMultiLabel(0, 0, matrixStack -> {
 	    if (container.getSafeHost().orElse(null) instanceof TileFortronCapacitor capacitor) {

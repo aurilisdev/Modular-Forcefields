@@ -4,7 +4,7 @@ import modularforcefields.client.MFFSClientRegister;
 import modularforcefields.common.settings.MFFSConfig;
 import modularforcefields.common.tags.MFFSTags;
 import modularforcefields.registers.UnifiedModularForcefieldsRegister;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -28,7 +28,7 @@ public final class ModularForcefields {
 
     public ModularForcefields(IEventBus bus, ModContainer container) {
 	container.registerConfig(ModConfig.Type.COMMON, MFFSConfig.getInstance().SPEC);
-	if (FMLEnvironment.dist == Dist.CLIENT) {
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}
 	UnifiedModularForcefieldsRegister.register(bus);
@@ -53,7 +53,7 @@ public final class ModularForcefields {
 
     }
 
-    public static final ResourceLocation rl(String path) {
-	return ResourceLocation.fromNamespaceAndPath(ModularForcefields.ID, path);
+    public static final Identifier rl(String path) {
+	return Identifier.fromNamespaceAndPath(ModularForcefields.ID, path);
     }
 }

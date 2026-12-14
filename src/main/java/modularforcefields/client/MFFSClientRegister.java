@@ -13,6 +13,7 @@ import modularforcefields.registers.ModularForcefieldsBlocks;
 import modularforcefields.registers.ModularForcefieldsFluids;
 import modularforcefields.registers.ModularForcefieldsMenuTypes;
 import modularforcefields.registers.ModularForcefieldsTiles;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -37,18 +38,18 @@ public class MFFSClientRegister {
     // by identity, so these fields have to be the very instances used both for
     // registration and for lookup - rebuilding one at the call site silently
     // resolves to nothing. The key takes a ModelDebugName lambda now (a plain
-    // ResourceLocation no longer converts), and NeoForge ships the unbaker, so
+    // Identifier no longer converts), and NeoForge ships the unbaker, so
     // SimpleUnbakedStandaloneModel.simpleModelWrapper(modelId) replaces the old
     // parameterless StandaloneModelBaker.simpleModelWrapper().
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWCUBE = new StandaloneModelKey<>(
+    public static final StandaloneModelKey<BlockModelPart> MODEL_PREVIEWCUBE = new StandaloneModelKey<>(
 	    () -> ModularForcefields.rl("block/previewcube").toString());
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWSPHERE = new StandaloneModelKey<>(
+    public static final StandaloneModelKey<BlockModelPart> MODEL_PREVIEWSPHERE = new StandaloneModelKey<>(
 	    () -> ModularForcefields.rl("block/previewsphere").toString());
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWHALFSPHERE = new StandaloneModelKey<>(
+    public static final StandaloneModelKey<BlockModelPart> MODEL_PREVIEWHALFSPHERE = new StandaloneModelKey<>(
 	    () -> ModularForcefields.rl("block/previewhalfsphere").toString());
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_PREVIEWPYRAMID = new StandaloneModelKey<>(
+    public static final StandaloneModelKey<BlockModelPart> MODEL_PREVIEWPYRAMID = new StandaloneModelKey<>(
 	    () -> ModularForcefields.rl("block/previewpyramid").toString());
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FIELDFORTRON = new StandaloneModelKey<>(
+    public static final StandaloneModelKey<BlockModelPart> MODEL_FIELDFORTRON = new StandaloneModelKey<>(
 	    () -> ModularForcefields.rl("block/fortronfieldprojector_fortron").toString());
 
     @SubscribeEvent

@@ -28,7 +28,7 @@ public class ModularForcefieldsBlocks {
      * 1.21.4: two changes here. BlockMachine now takes the registration id as a
      * second constructor argument (it sets Properties.setId itself, since NeoForge
      * consumes the key inside the base constructors), and DeferredRegister's
-     * Function<ResourceLocation, ...> overloads hand that id to the factory for
+     * Function<Identifier, ...> overloads hand that id to the factory for
      * free. useItemOn also returns InteractionResult now - ItemInteractionResult
      * was removed. Same shape as Nuclear Science's port.
      */

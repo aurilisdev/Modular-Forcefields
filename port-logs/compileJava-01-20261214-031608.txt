@@ -1,0 +1,539 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :createMinecraftArtifacts
+Loaded 141 artifacts from C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92mDONE [23;0m Completed [4mdownloadJson[23;0m in 0.02s
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92mDONE [23;0m Completed [4mdownloadClient[23;0m in 0.02s
+ [1m[92mDONE [23;0m Completed [4mdownloadClientMappings[23;0m in 0.02s
+ [1m[92mDONE [23;0m Completed [4mdownloadServer[23;0m in 0.02s
+[1m*** Started working on [4mmergeMappings[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mmergeMappings[23;0m in 0.00s
+[1m*** Started working on [4mextractServer[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mextractServer[23;0m in 0.00s
+[1m*** Started working on [4mstripServer[23;0m[23;0m
+[1m*** Started working on [4mstripClient[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mstripServer[23;0m in 0.00s
+ [1m[92mREUSE[23;0m Used cache of [4mstripClient[23;0m in 0.00s
+[1m*** Started working on [4mmerge[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mmerge[23;0m in 0.00s
+[1m*** Started working on [4mrename[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mrename[23;0m in 0.00s
+[1m*** Started working on [4mdecompile[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mdecompile[23;0m in 0.00s
+[1m*** Started working on [4minject[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4minject[23;0m in 0.00s
+[1m*** Started working on [4mpatch[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mpatch[23;0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[23;0m[23;0m
+ [1m[92mREUSE[23;0m Used cache of [4mapplyNeoforgePatches[23;0m in 0.00s
+[1m*** Started working on [4mtransformSources[23;0m[23;0m
+ RUN   Running external tool net.neoforged.jst:jst-cli-bundle:2.0.11
+ [1m[92mDONE [23;0m Completed [4mtransformSources[23;0m in 4.31s
+[1m*** Started working on [4mrecompile[23;0m[23;0m
+ 106 items on the compile classpath
+ 0 items on the sourcepath
+[1m*** Started working on [4msourcesWithNeoForge[23;0m[23;0m
+ Compiling 6623 source files
+ [1m[92mDONE [23;0m Completed [4msourcesWithNeoForge[23;0m in 3.70s
+Copied 0 resource files
+ [1m[92mDONE [23;0m Completed [4mrecompile[23;0m in 21.58s
+[1m*** Started working on [4mcompiledWithNeoForge[23;0m[23;0m
+ [1m[92mDONE [23;0m Completed [4mcompiledWithNeoForge[23;0m in 6.44s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[23;0m[23;0m
+ [1m[92mDONE [23;0m Completed [4msourcesAndCompiledWithNeoForge[23;0m in 2.23s
+Total runtime: 35.62s
+
+
+> Task :compileJava
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:15: Fehler: Symbol nicht gefunden
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  Symbol: Klasse RenderType
+  Ort: Package net.minecraft.client.renderer
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:8: Fehler: Symbol nicht gefunden
+import net.minecraft.client.GraphicsStatus;
+                           ^
+  Symbol: Klasse GraphicsStatus
+  Ort: Package net.minecraft.client
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:11: Fehler: Symbol nicht gefunden
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  Symbol: Klasse RenderType
+  Ort: Package net.minecraft.client.renderer
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:43: Fehler: Symbol nicht gefunden
+    private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+                         ^
+  Symbol: Klasse RenderType
+  Ort: Klasse RenderFieldProjector
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:12: Fehler: Symbol nicht gefunden
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  Symbol: Klasse ResourceLocation
+  Ort: Package net.minecraft.resources
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:45: Fehler: Symbol nicht gefunden
+    public BlockFortronField(ResourceLocation id) {
+                             ^
+  Symbol: Klasse ResourceLocation
+  Ort: Klasse BlockFortronField
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:7: Fehler: Symbol nicht gefunden
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  Symbol: Klasse ResourceLocation
+  Ort: Package net.minecraft.resources
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:56: Fehler: Symbol nicht gefunden
+    public static final ResourceLocation rl(String path) {
+                        ^
+  Symbol: Klasse ResourceLocation
+  Ort: Klasse ModularForcefields
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsItems.java:14: Fehler: Symbol nicht gefunden
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  Symbol: Klasse ResourceLocation
+  Ort: Package net.minecraft.resources
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsItems.java:40: Fehler: Symbol nicht gefunden
+    private static Item.Properties itemProps(ResourceLocation id) {
+                                             ^
+  Symbol: Klasse ResourceLocation
+  Ort: Klasse ModularForcefieldsItems
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:119: Fehler: Symbol nicht gefunden
+	Vec3 cam = event.getCamera().getPosition();
+	                ^
+  Symbol: Methode getCamera()
+  Ort: Variable event von Typ AfterParticles
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:120: Fehler: Symbol nicht gefunden
+	float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+	                     ^
+  Symbol: Methode getPartialTick()
+  Ort: Variable event von Typ AfterParticles
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:127: Fehler: Symbol nicht gefunden
+	TextureAtlasSprite tintSprite = mc.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS)
+	                                                    ^
+  Symbol: Methode getAtlas(Identifier)
+  Ort: Klasse ModelManager
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:130: Fehler: Symbol nicht gefunden
+	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+	^
+  Symbol: Klasse RenderType
+  Ort: Klasse FortronBeamRenderer
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:130: Fehler: Symbol nicht gefunden
+	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+	                        ^
+  Symbol: Variable RenderType
+  Ort: Klasse FortronBeamRenderer
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:43: Fehler: Symbol nicht gefunden
+    private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+                                                        ^
+  Symbol: Variable RenderType
+  Ort: Klasse RenderFieldProjector
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:72: Fehler: Symbol nicht gefunden
+	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+	                                       ^
+  Symbol: Methode graphicsMode()
+  Ort: Variable options von Typ Options
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:72: Fehler: Symbol nicht gefunden
+	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+	                                                                ^
+  Symbol: Variable GraphicsStatus
+  Ort: Klasse RenderFieldProjector
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:121: Fehler: Symbol nicht gefunden
+		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+		                                   ^
+  Symbol: Methode graphicsMode()
+  Ort: Variable options von Typ Options
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:121: Fehler: Symbol nicht gefunden
+		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+		                                                            ^
+  Symbol: Variable GraphicsStatus
+  Ort: Klasse RenderFieldProjector
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Fehler: Symbol nicht gefunden
+	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+	                                                           ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:384: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	    for (int i = 0; i < handler.getSlots(); i++) {
+	                               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:386: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+		ItemStack stack = handler.getStackInSlot(i);
+		                         ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Fehler: Symbol nicht gefunden
+		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+		                                                       ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:437: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+		    for (int targetIndex = 0; targetIndex < handler.getSlots(); targetIndex++) {
+		                                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:439: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+			ItemStack remainder = handler.insertItem(targetIndex, item.copy(), false);
+			                             ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:27: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:26: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:33: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:25: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+		return tank;
+		       ^
+    FluidTank kann nicht in PropertyFluidTank konvertiert werden
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+		^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+	^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Fehler: Symbol nicht gefunden
+	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+	                                                       ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:212: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+    private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
+                                                                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:214: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+	                                 ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:215: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	    remainder = handler.insertItem(slot, remainder, false);
+	                       ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:94: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:119: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:125: Fehler: Methode onDestroyedByPlayer in Schnittstelle IBlockExtension kann nicht auf die angegebenen Typen angewendet werden.
+	return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+	            ^
+  Erforderlich: BlockState,Level,BlockPos,Player,ItemStack,boolean,FluidState
+  Ermittelt:    BlockState,Level,BlockPos,Player,boolean,FluidState
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\item\ItemFortronFrequencyCard.java:28: Fehler: isClientSide hat private-Zugriff in Level
+	if (!player.level().isClientSide) {
+	                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:31: Fehler: Symbol nicht gefunden
+	if (FMLEnvironment.dist == Dist.CLIENT) {
+	                  ^
+  Symbol: Variable dist
+  Ort: Klasse FMLEnvironment
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:57: Fehler: Symbol nicht gefunden
+	return ResourceLocation.fromNamespaceAndPath(ModularForcefields.ID, path);
+	       ^
+  Symbol: Variable ResourceLocation
+  Ort: Klasse ModularForcefields
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:23: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+	                                          ^
+  Symbol: Variable FluidHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:27: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+	                                          ^
+  Symbol: Variable ItemHandler
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:29: Fehler: Symbol nicht gefunden
+	    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
+	                                          ^
+  Symbol: Variable EnergyStorage
+  Ort: Klasse Capabilities
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+Hinweis: Einige Meldungen wurden vereinfacht. Wiederholen Sie die Kompilierung mit -Xdiags:verbose, um die vollständige Ausgabe abzurufen
+36 Fehler
+18 Warnungen
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/Bruker/Desktop/Modding%201.21/Modular-Forcefields/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:125: Fehler: Methode onDestroyedByPlayer in Schnittstelle IBlockExtension kann nicht auf die angegebenen Typen angewendet werden.
+  	return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+  	            ^
+    Erforderlich: BlockState,Level,BlockPos,Player,ItemStack,boolean,FluidState
+    Ermittelt:    BlockState,Level,BlockPos,Player,boolean,FluidState
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:27: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:26: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:33: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:25: Fehler: Inkompatible Typen: Ungültiger Rückgabetyp in Lambda-Ausdruck
+  		return tank;
+  		       ^
+      FluidTank kann nicht in PropertyFluidTank konvertiert werden
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:15: Fehler: Symbol nicht gefunden
+  import net.minecraft.client.renderer.RenderType;
+                                      ^
+    Symbol: Klasse RenderType
+    Ort: Package net.minecraft.client.renderer
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:8: Fehler: Symbol nicht gefunden
+  import net.minecraft.client.GraphicsStatus;
+                             ^
+    Symbol: Klasse GraphicsStatus
+    Ort: Package net.minecraft.client
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:11: Fehler: Symbol nicht gefunden
+  import net.minecraft.client.renderer.RenderType;
+                                      ^
+    Symbol: Klasse RenderType
+    Ort: Package net.minecraft.client.renderer
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:43: Fehler: Symbol nicht gefunden
+      private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+                           ^
+    Symbol: Klasse RenderType
+    Ort: Klasse RenderFieldProjector
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:12: Fehler: Symbol nicht gefunden
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    Symbol: Klasse ResourceLocation
+    Ort: Package net.minecraft.resources
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:45: Fehler: Symbol nicht gefunden
+      public BlockFortronField(ResourceLocation id) {
+                               ^
+    Symbol: Klasse ResourceLocation
+    Ort: Klasse BlockFortronField
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:7: Fehler: Symbol nicht gefunden
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    Symbol: Klasse ResourceLocation
+    Ort: Package net.minecraft.resources
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:56: Fehler: Symbol nicht gefunden
+      public static final ResourceLocation rl(String path) {
+                          ^
+    Symbol: Klasse ResourceLocation
+    Ort: Klasse ModularForcefields
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsItems.java:14: Fehler: Symbol nicht gefunden
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    Symbol: Klasse ResourceLocation
+    Ort: Package net.minecraft.resources
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsItems.java:40: Fehler: Symbol nicht gefunden
+      private static Item.Properties itemProps(ResourceLocation id) {
+                                               ^
+    Symbol: Klasse ResourceLocation
+    Ort: Klasse ModularForcefieldsItems
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:130: Fehler: Symbol nicht gefunden
+  	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+  	^
+    Symbol: Klasse RenderType
+    Ort: Klasse FortronBeamRenderer
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:130: Fehler: Symbol nicht gefunden
+  	RenderType renderType = RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+  	                        ^
+    Symbol: Variable RenderType
+    Ort: Klasse FortronBeamRenderer
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:43: Fehler: Symbol nicht gefunden
+      private static final RenderType TRANSLUCENT_LAYER = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+                                                          ^
+    Symbol: Variable RenderType
+    Ort: Klasse RenderFieldProjector
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:72: Fehler: Symbol nicht gefunden
+  	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+  	                                                                ^
+    Symbol: Variable GraphicsStatus
+    Ort: Klasse RenderFieldProjector
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:121: Fehler: Symbol nicht gefunden
+  		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+  		                                                            ^
+    Symbol: Variable GraphicsStatus
+    Ort: Klasse RenderFieldProjector
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Fehler: Symbol nicht gefunden
+  	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  	                                                           ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Fehler: Symbol nicht gefunden
+  		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  		                                                       ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Fehler: Symbol nicht gefunden
+  	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+  	                                                       ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:31: Fehler: Symbol nicht gefunden
+  	if (FMLEnvironment.dist == Dist.CLIENT) {
+  	                  ^
+    Symbol: Variable dist
+    Ort: Klasse FMLEnvironment
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\ModularForcefields.java:57: Fehler: Symbol nicht gefunden
+  	return ResourceLocation.fromNamespaceAndPath(ModularForcefields.ID, path);
+  	       ^
+    Symbol: Variable ResourceLocation
+    Ort: Klasse ModularForcefields
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:23: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+  	                                          ^
+    Symbol: Variable FluidHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:27: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+  	                                          ^
+    Symbol: Variable ItemHandler
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\registers\ModularForcefieldsCapabilities.java:29: Fehler: Symbol nicht gefunden
+  	    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
+  	                                          ^
+    Symbol: Variable EnergyStorage
+    Ort: Klasse Capabilities
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\item\ItemFortronFrequencyCard.java:28: Fehler: isClientSide hat private-Zugriff in Level
+  	if (!player.level().isClientSide) {
+  	                   ^
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+  Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:94: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\block\BlockFortronField.java:119: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:377: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:384: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	    for (int i = 0; i < handler.getSlots(); i++) {
+  	                               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:386: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  		ItemStack stack = handler.getStackInSlot(i);
+  		                         ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:428: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:437: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  		    for (int targetIndex = 0; targetIndex < handler.getSlots(); targetIndex++) {
+  		                                                   ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileFortronFieldProjector.java:439: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  			ItemStack remainder = handler.insertItem(targetIndex, item.copy(), false);
+  			                             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenCoercionDeriver.java:25: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(deriver.fortronCapacity.getValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronCapacitor.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(capacitor.fortronCapacity.getValue().intValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenFortronFieldProjector.java:30: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(projector.fortronCapacity.getValue().intValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+  		^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\screen\ScreenInterdictionMatrix.java:23: Warnung: [removal] FluidTank in net.neoforged.neoforge.fluids.capability.templates ist veraltet und wurde zum Entfernen markiert
+  		FluidTank tank = new FluidTank(matrix.fortronCapacity.getValue());
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:183: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  	IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, above.getBlockPos(),
+  	^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:212: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+      private static ItemStack addItemToItemHandler(ItemStack item, IItemHandler handler) {
+                                                                    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:214: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+  	                                 ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\common\tile\TileInterdictionMatrix.java:215: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	    remainder = handler.insertItem(slot, remainder, false);
+  	                       ^
+  Hinweis: Einige Meldungen wurden vereinfacht. Wiederholen Sie die Kompilierung mit -Xdiags:verbose, um die vollständige Ausgabe abzurufen
+  Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:119: Fehler: Symbol nicht gefunden
+  	Vec3 cam = event.getCamera().getPosition();
+  	                ^
+    Symbol: Methode getCamera()
+    Ort: Variable event von Typ AfterParticles
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:120: Fehler: Symbol nicht gefunden
+  	float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+  	                     ^
+    Symbol: Methode getPartialTick()
+    Ort: Variable event von Typ AfterParticles
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\FortronBeamRenderer.java:127: Fehler: Symbol nicht gefunden
+  	TextureAtlasSprite tintSprite = mc.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS)
+  	                                                    ^
+    Symbol: Methode getAtlas(Identifier)
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+    Ort: Klasse ModelManager
+2 actionable tasks: 2 executed
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:72: Fehler: Symbol nicht gefunden
+  	    if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+  	                                       ^
+    Symbol: Methode graphicsMode()
+    Ort: Variable options von Typ Options
+  C:\Users\Bruker\Desktop\Modding 1.21\Modular-Forcefields\src\main\java\modularforcefields\client\render\tile\RenderFieldProjector.java:121: Fehler: Symbol nicht gefunden
+  		if (Minecraft.getInstance().options.graphicsMode().get() == GraphicsStatus.FABULOUS) {
+  		                                   ^
+    Symbol: Methode graphicsMode()
+    Ort: Variable options von Typ Options
+  36 Fehler
+  18 Warnungen
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 47s

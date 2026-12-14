@@ -1,0 +1,165 @@
+---- Minecraft Crash Report ----
+// Don't do that.
+
+Time: 2026-12-14 07:33:14
+Description: Unexpected error
+
+java.lang.IllegalArgumentException: Invalid atlas id: minecraft:textures/atlas/blocks.png
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.resources.model.AtlasManager.getAtlasOrThrow(AtlasManager.java:71) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.prefab.utilities.RenderingUtils.renderFluidBox(RenderingUtils.java:178) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/electrodynamics@1.1.1/electrodynamics.client.render.tile.RenderChemicalMixer.render(RenderChemicalMixer.java:78) ~[Electrodynamics-1.21.11-1.1.1.jar:?] {}
+	at TRANSFORMER/electrodynamics@1.1.1/electrodynamics.client.render.tile.RenderChemicalMixer.render(RenderChemicalMixer.java:27) ~[Electrodynamics-1.21.11-1.1.1.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.client.render.AbstractTileRenderer.extractRenderState(AbstractTileRenderer.java:151) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.client.render.AbstractTileRenderer.extractRenderState(AbstractTileRenderer.java:59) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.tryExtractRenderState(BlockEntityRenderDispatcher.java:102) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.LevelRenderer.extractVisibleBlockEntities(LevelRenderer.java:950) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.LevelRenderer.renderLevel(LevelRenderer.java:493) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.GameRenderer.renderLevel(GameRenderer.java:788) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:512) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.runTick(Minecraft.java:1339) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.run(Minecraft.java:918) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.main.Main.main(Main.java:229) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-10.0.36.jar:10.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.resources.model.AtlasManager.getAtlasOrThrow(AtlasManager.java:71) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.prefab.utilities.RenderingUtils.renderFluidBox(RenderingUtils.java:178) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/electrodynamics@1.1.1/electrodynamics.client.render.tile.RenderChemicalMixer.render(RenderChemicalMixer.java:78) ~[Electrodynamics-1.21.11-1.1.1.jar:?] {}
+	at TRANSFORMER/electrodynamics@1.1.1/electrodynamics.client.render.tile.RenderChemicalMixer.render(RenderChemicalMixer.java:27) ~[Electrodynamics-1.21.11-1.1.1.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.client.render.AbstractTileRenderer.extractRenderState(AbstractTileRenderer.java:151) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.client.render.AbstractTileRenderer.extractRenderState(AbstractTileRenderer.java:59) ~[Voltaic-1.21.11-1.2.4.jar:?] {}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.tryExtractRenderState(BlockEntityRenderDispatcher.java:102) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.LevelRenderer.extractVisibleBlockEntities(LevelRenderer.java:950) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.LevelRenderer.renderLevel(LevelRenderer.java:493) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.renderer.GameRenderer.renderLevel(GameRenderer.java:788) ~[neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+-- Uptime --
+Details:
+	JVM uptime: 101.566s
+	Wall uptime: 90.412s
+	High-res time: 100.389s
+	Client ticks: 1671 ticks / 83.550s
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.fillReport(Minecraft.java:2409) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:982) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.run(Minecraft.java:941) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.main.Main.main(Main.java:229) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-10.0.36.jar:10.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+
+
+-- Affected level --
+Details:
+	All players: 1 total; LocalPlayer{name=Dev, id=28, pos=(3.300000011920929, 76.0, 37.16184532985782), mode=CREATIVE, permission=permission level: OWNERS}
+	Chunk stats: 961, 637
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,72,32), Section: (at 0,8,0 in 0,4,2; chunk contains blocks 0,-64,32 to 15,319,47), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 708 game time, 708 day time
+	Server brand: neoforge
+	Server type: Integrated singleplayer server
+	Tracked entity count: 129
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: Yes
+	Packs: vanilla, mod_resources, mod/modularforcefields, mod/voltaic, mod/mezz_config, mod/neoforge, mod/electrodynamics, mod/jei
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.11
+	Minecraft Version ID: 1.21.11
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 21.0.11, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 669916728 bytes (638 MiB) / 1635778560 bytes (1560 MiB) up to 17079205888 bytes (16288 MiB)
+	CPUs: 10
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) Ultra 5 225F
+	Identifier: Intel64 Family 6 Model 198 Stepping 2
+	Microarchitecture: unknown
+	Frequency (GHz): 3.26
+	Number of physical packages: 1
+	Number of physical CPUs: 10
+	Number of logical CPUs: 10
+	Graphics card #0 name: NVIDIA GeForce RTX 5070
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 12227.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.16.1088
+	Memory slot #0 capacity (MiB): 32768.00
+	Memory slot #0 clockSpeed (GHz): 6.40
+	Memory slot #0 type: DDR5
+	Memory slot #1 capacity (MiB): 32768.00
+	Memory slot #1 clockSpeed (GHz): 6.40
+	Memory slot #1 type: DDR5
+	Virtual memory max (MiB): 69243.93
+	Virtual memory used (MiB): 40670.79
+	Swap memory total (MiB): 4096.00
+	Swap memory used (MiB): 15.24
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 245589.53, total: 1906691.00
+	Space in storage for workdir (MiB): available: 245589.53, total: 1906691.00
+	JVM Flags: 0 total; 
+	Debug Flags: 0 total; 
+	Launched Version: 21.11.48
+	Backend library: LWJGL version 3.3.3+5
+	Backend API: NVIDIA GeForce RTX 5070/PCIe/SSE2 GL version 3.3.0 NVIDIA 610.88, NVIDIA Corporation
+	Window size: 854x480
+	GFLW Platform: win32
+	Render Extensions: GL_ARB_buffer_storage, GL_KHR_debug, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'neoforge'; Server brand changed to 'neoforge'
+	Universe: 400921fb54442d18
+	Type: Integrated Server (map_client.txt)
+	Transparency: regular
+	Render Distance: 12/12 chunks
+	Resource Packs: vanilla, mod_resources, mod/modularforcefields (incompatible), mod/voltaic (incompatible), mod/mezz_config, mod/neoforge (incompatible), mod/electrodynamics (incompatible), mod/jei (incompatible)
+	Current Language: en_us
+	Locale: de_DE
+	System encoding: Cp1252
+	File encoding: UTF-8
+	CPU: 10x Intel(R) Core(TM) Ultra 5 225F
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/28, l='ServerLevel[New World]', x=3.30, y=76.00, z=37.16]]
+	Active Data Packs: vanilla, mod_data, mod/modularforcefields (incompatible), mod/voltaic (incompatible), mod/mezz_config, mod/neoforge, mod/electrodynamics (incompatible), mod/jei (incompatible)
+	Available Data Packs: minecart_improvements, redstone_experiments, trade_rebalance, vanilla, mod/electrodynamics (incompatible), mod/jei (incompatible), mod/mezz_config, mod/modularforcefields (incompatible), mod/neoforge, mod/voltaic (incompatible), mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 2212600614480868027
+	Suppressed Exceptions: ~~NONE~~
+	Class Processors: 
+		00,00%: neoforge:neoforge_dev_dist_cleaner
+		00,00%: neoforge:computing_frames (marker)
+		00,00%: neoforge:runtime_enum_extender
+		03,49%: neoforge:access_transformer
+		00,05%: neoforge:mixin
+		00,00%: neoforge:simple_processors_default (marker)
+		00,01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.biome.biome
+		00,01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.flowerpotblock
+		00,01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.levelgen.structure.structure
+		00,22%: neoforge.coremods:method_redirector
+	Mod List: 
+		Electrodynamics-1.21.11-1.1.1.jar                 |Electrodynamics               |electrodynamics               |1.1.1               |Manifest: acd2dc660f310f1274bfd228a9e9510f30cd3bd3943fc6bebdbf0bc4cc8e11e8
+		jei-1.21.11-neoforge-27.55.0.122.jar              |Just Enough Items             |jei                           |27.55.0.122         |Manifest: ad5a53542d5e09af9a040a99d23d2f54e28330ae7dd4403f7b3f4bf21d5e54ae
+		mezz_config-1.21.11-neoforge-0.7.1.jar            |MezzConfig                    |mezz_config                   |0.7.1               |Manifest: 52d7d39c0aa69614990015d8f4c812a522c1e3b53085e274a3d39cbd46cd1fa3
+		neoforge-21.11.48-client-extra-aka-minecraft-resou|Minecraft                     |minecraft                     |1.21.11             |Manifest: NOSIGNATURE
+		main                                              |Modular Force Fields          |modularforcefields            |0.6.1               |Manifest: NOSIGNATURE
+		neoforge-21.11.48.jar                             |NeoForge                      |neoforge                      |21.11.48            |Manifest: NOSIGNATURE
+		Voltaic-1.21.11-1.2.4.jar                         |Voltaic                       |voltaic                       |1.2.4               |Manifest: ec39222a208b0702ad6db97df2df2be9f1707503e08958e12d071f1c8d228817
+	Crash Report UUID: 33153f26-26d8-4253-9208-fa08251e65e8
+	FML: 10.0.36
+	NeoForge: 21.11.48

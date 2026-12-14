@@ -43,7 +43,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
@@ -51,6 +53,7 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentContainerProvider;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.prefab.utilities.object.Location;
 
 public class TileFortronFieldProjector extends TileFortronConnective {
@@ -84,6 +87,7 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "moduleCount", 0));
     public final SingleProperty<Integer> fortronCapacity = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "fortronCapacity", 0));
+    public PropertyFluidTank fortronTank = new PropertyFluidTank(fortronCapacity.getValue(), this, "fortron");
     public final SingleProperty<Double> health = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.DOUBLE, "health", 1.0));
     public final SingleProperty<Integer> fortron = property(
@@ -161,6 +165,7 @@ public class TileFortronFieldProjector extends TileFortronConnective {
     @Override
     protected void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
+	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    fortronCapacity.setValue(getMaxFortron());
 	    fortron.setValue(Mth.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
@@ -374,16 +379,17 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 		continue;
 	    }
 
-	    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+	    ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, entity.getBlockPos(),
 		    entity.getBlockState(), entity, dir);
 
 	    if (handler == null) {
 		continue;
 	    }
 
-	    for (int i = 0; i < handler.getSlots(); i++) {
+	    for (int i = 0; i < handler.size(); i++) {
 
-		ItemStack stack = handler.getStackInSlot(i);
+		ItemResource resource = handler.getResource(i);
+		ItemStack stack = resource.toStack();
 
 		if (stack.getItem() instanceof BlockItem bi) {
 
@@ -393,7 +399,10 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 
 			level.setBlockAndUpdate(fieldPoint, b.defaultBlockState());
 
-			stack.shrink(1);
+			try (Transaction transaction = Transaction.openRoot()) {
+			    handler.extract(i, resource, 1, transaction);
+			    transaction.commit();
+			}
 
 			broken = true;
 
@@ -425,7 +434,7 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 		    continue;
 		}
 
-		IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(),
+		ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, entity.getBlockPos(),
 			entity.getBlockState(), entity, dir);
 
 		if (handler == null) {
@@ -434,25 +443,23 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 
 		for (ItemStack item : items) {
 
-		    for (int targetIndex = 0; targetIndex < handler.getSlots(); targetIndex++) {
+		    // TODO(1.21.11-behaviour-change): The 1.21.8 loop mixed the not-inserted
+		    // remainder with a second shrink, corrupting the running total and losing
+		    // drops. Ported to the NeoForge transfer API, insert reports the amount
+		    // taken, so each stack now shrinks by exactly what a slot accepts. Verify
+		    // auto-collect into adjacent inventories in game.
+		    for (int targetIndex = 0; targetIndex < handler.size() && !item.isEmpty(); targetIndex++) {
 
-			ItemStack remainder = handler.insertItem(targetIndex, item.copy(), false);
+			ItemResource resource = ItemResource.of(item);
+			int amount = item.getCount();
+			int inserted;
 
-			int taken = item.getCount() - remainder.getCount();
-
-			if (taken <= 0) {
-
-			    continue;
-
+			try (Transaction transaction = Transaction.openRoot()) {
+			    inserted = handler.insert(targetIndex, resource, amount, transaction);
+			    transaction.commit();
 			}
 
-			item = remainder;
-			item.shrink(taken);
-
-			if (item.isEmpty()) {
-			    break;
-			}
-
+			item.shrink(inserted);
 		    }
 
 		}
