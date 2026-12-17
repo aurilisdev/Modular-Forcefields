@@ -10,8 +10,8 @@ import modularforcefields.common.item.ItemIdentificationCard;
 import modularforcefields.common.item.ItemModule;
 import modularforcefields.common.item.subtype.SubtypeModule;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -64,9 +64,8 @@ public class ModularForcefieldsItems {
 
 	    ITEMS.getEntries().forEach(reg -> {
 
-		CreativeTabSupplier supplier = (CreativeTabSupplier) reg.get();
-
-		if (supplier.hasCreativeTab() && supplier.isAllowedInCreativeTab(event.getTab())) {
+		if (reg.get() instanceof CreativeTabSupplier supplier && supplier.hasCreativeTab()
+			&& supplier.isAllowedInCreativeTab(event.getTab())) {
 		    List<ItemStack> toAdd = new ArrayList<>();
 		    supplier.addCreativeModeItems(event.getTab(), toAdd);
 		    event.acceptAll(toAdd);

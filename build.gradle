@@ -38,7 +38,7 @@ base {
     archivesName = 'Modular-Forcefields'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // MIGRATION DIAGNOSTIC: raise javac error cap so the full error list is visible (default stops at 100).
 tasks.withType(JavaCompile).configureEach {
@@ -117,14 +117,24 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// 26.1 campaign: isolate game directories for unattended client/server gate runs via
+// -PgameDir=<absolute path>. Without the property, runs use the default `run` directory.
+tasks.matching { it.hasProperty('gameDirectory') }.configureEach { t ->
+    if (project.hasProperty('gameDir')) {
+        def dir = project.layout.projectDirectory.dir(project.property('gameDir').toString())
+        t.gameDirectory.set(dir)
+        logger.lifecycle("[campaign] run '{}' gameDirectory overridden to {}", t.name, dir.asFile.absolutePath)
+    }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    // Volt and Electrodynamics resolve against the 1.21.11 builds published to mavenLocal.
-    implementation "voltaic:Voltaic:1.21.11-1.2.4"
-    implementation "electrodynamics:Electrodynamics:1.21.11-1.1.1"
+    // Volt and Electrodynamics resolve against the 26.1 builds published to mavenLocal.
+    implementation "voltaic:Voltaic:26.1-1.2.4"
+    implementation "electrodynamics:Electrodynamics:26.1-1.1.1"
 
     // NeoForge is supplied by the ModDevGradle `neoForge { version }` block, not an explicit dep.
     compileOnly libs.bundles.jeiApi

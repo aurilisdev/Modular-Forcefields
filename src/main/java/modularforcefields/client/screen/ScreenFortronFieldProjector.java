@@ -7,7 +7,6 @@ import modularforcefields.common.inventory.container.ContainerFortronFieldProjec
 import modularforcefields.common.settings.MFFSConfig;
 import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.prefab.utils.MFFSTextUtils;
-import modularforcefields.registers.ModularForcefieldsFluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -21,17 +20,20 @@ import voltaic.prefab.screen.component.types.gauges.ScreenComponentFluidGauge;
 public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronFieldProjector> {
     public ScreenFortronFieldProjector(ContainerFortronFieldProjector container, Inventory playerInventory,
 	    Component title) {
-	super(container, playerInventory, title);
+	// MC 26.1: imageWidth/imageHeight are final constructor parameters of
+	// AbstractContainerScreen now - the +93 resize goes through the 5-arg super
+	// instead of field assignment (inventoryLabelY derives as imageHeight - 94).
+	super(container, playerInventory, title, 176, 166 + 93);
 	addComponent(new ScreenComponentFluidGauge(() -> {
 	    TileFortronFieldProjector projector = container.getSafeHost().orElse(null);
 	    return projector != null ? projector.fortronTank : null;
 	}, 8, 77));
 	addComponent(new ScreenComponentMultiLabel(0, 0, matrixStack -> {
 	    if (container.getSafeHost().orElse(null) instanceof TileFortronFieldProjector projector) {
-		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.linked", projector.getConnections()), 25,
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", projector.getConnections()), 25,
 			115, 0xFF404040, false);
 
-		matrixStack.drawString(font,
+		matrixStack.text(font,
 			MFFSTextUtils
 				.gui("fortrondevice.usage",
 					ChatFormatter.getChatDisplayShort(
@@ -39,10 +41,10 @@ public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronF
 				.append(" / s"),
 			25, 105, 0xFF404040, false);
 
-		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.frequency", projector.getFrequency()), 25,
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", projector.getFrequency()), 25,
 			95, 0xFF404040, false);
 
-		matrixStack.drawString(font, MFFSTextUtils.gui("fieldprojector.status", projector.getStatus().name()),
+		matrixStack.text(font, MFFSTextUtils.gui("fieldprojector.status", projector.getStatus().name()),
 			8, 130, 0xFF404040, false);
 
 		double maxHealth = MFFSConfig.getInstance().FORTRONFIELD_MAXHEALTH.getAsDouble();
@@ -65,13 +67,11 @@ public class ScreenFortronFieldProjector extends GenericScreen<ContainerFortronF
 		matrixStack.fill(barX, barY, barX + 1, barY + barHeight, 0xFF555555);
 		matrixStack.fill(barX + barWidth - 1, barY, barX + barWidth, barY + barHeight, 0xFF555555);
 
-		matrixStack.drawString(font,
+		matrixStack.text(font,
 			Component.literal(String.format("%.0f / %.0f HP", currentHealth, maxHealth)), 25, 156,
 			0xFF404040, false);
 	    }
 	}));
-	imageHeight += 93;
-	inventoryLabelY += 93;
     }
 
     @Override

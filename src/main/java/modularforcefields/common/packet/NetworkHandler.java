@@ -13,7 +13,7 @@ public class NetworkHandler {
     @SubscribeEvent
     public static void registerPackets(final RegisterPayloadHandlersEvent event) {
 	final PayloadRegistrar registry = event.registrar(ModularForcefields.ID).versioned(PROTOCOL_VERSION).optional();
-	registry.playToClient(PacketFortronBeam.TYPE, PacketFortronBeam.CODEC, PacketFortronBeam::handle);
+	registry.playToClient(PacketFortronBeam.TYPE, PacketFortronBeam.CODEC);
 
     }
 

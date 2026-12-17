@@ -1,7 +1,6 @@
 package modularforcefields.common.packet;
 
 import modularforcefields.ModularForcefields;
-import modularforcefields.client.render.FortronBeamRenderer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -9,7 +8,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Tells nearby clients to render a short-lived fortron ray between two points.
@@ -43,11 +41,6 @@ public record PacketFortronBeam(double fromX, double fromY, double fromZ, double
     public static void send(ServerLevel level, Vec3 from, Vec3 to, int color, int duration) {
 	PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, RANGE,
 		new PacketFortronBeam(from.x, from.y, from.z, to.x, to.y, to.z, color, duration));
-    }
-
-    public static void handle(PacketFortronBeam packet, IPayloadContext context) {
-	FortronBeamRenderer.addBeam(new Vec3(packet.fromX, packet.fromY, packet.fromZ),
-		new Vec3(packet.toX, packet.toY, packet.toZ), packet.color, packet.duration);
     }
 
     @Override

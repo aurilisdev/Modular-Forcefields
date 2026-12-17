@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -13,10 +13,12 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import modularforcefields.ModularForcefields;
 import modularforcefields.common.packet.PacketFortronBeam;
 import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.registers.ModularForcefieldsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -132,7 +134,10 @@ public final class FortronFieldData extends SavedData {
 	    nextProjectorId = Math.max(nextProjectorId, projectorId + 1);
 	}
 
-	long chunkKey = new ChunkPos(fieldPos).toLong();
+	// MC 26.1: ChunkPos is a record now - containing() replaces the BlockPos
+	// constructor and pack() replaces toLong() (identical bit layout, so saved
+	// keys stay compatible).
+	long chunkKey = ChunkPos.containing(fieldPos).pack();
 	long packedPos = fieldPos.asLong();
 
 	LongOpenHashSet projectorFields = projector.fieldsByChunk.computeIfAbsent(chunkKey,
@@ -191,7 +196,8 @@ public final class FortronFieldData extends SavedData {
 
 	    for (long packedPos : positions) {
 		releaseOwnership(level, projectorId, chunkKey, packedPos);
-		if (level.random.nextInt(16) == 0) {
+		// MC 26.1: Level.random is private; the accessor is getRandom().
+		if (level.getRandom().nextInt(16) == 0) {
 		    PacketFortronBeam.send(level, Vec3.atCenterOf(BlockPos.of(projector.projectorPos)),
 			    Vec3.atCenterOf(BlockPos.of(packedPos)), PacketFortronBeam.BREAK_COLOR, 20);
 		}
@@ -282,7 +288,8 @@ public final class FortronFieldData extends SavedData {
     }
 
     public boolean hasOwners(BlockPos pos) {
-	long chunkKey = new ChunkPos(pos).toLong();
+	// MC 26.1: record ChunkPos - see the constructor note above.
+	long chunkKey = ChunkPos.containing(pos).pack();
 	Long2ObjectOpenHashMap<LongOpenHashSet> chunkOwners = ownersByChunk.get(chunkKey);
 	if (chunkOwners == null) {
 	    return false;
@@ -296,7 +303,8 @@ public final class FortronFieldData extends SavedData {
      */
     public long[] getOwners(BlockPos pos) {
 
-	long chunkKey = new ChunkPos(pos).toLong();
+	// MC 26.1: record ChunkPos - see the constructor note above.
+	long chunkKey = ChunkPos.containing(pos).pack();
 
 	Long2ObjectOpenHashMap<LongOpenHashSet> chunkOwners = ownersByChunk.get(chunkKey);
 
@@ -344,7 +352,8 @@ public final class FortronFieldData extends SavedData {
      */
     public void onChunkLoad(ChunkPos chunkPos) {
 
-	LongOpenHashSet pending = pendingRemovals.get(chunkPos.toLong());
+	// MC 26.1: record ChunkPos - toLong() became the pack() instance method.
+	LongOpenHashSet pending = pendingRemovals.get(chunkPos.pack());
 
 	if (pending == null) {
 	    return;
@@ -365,7 +374,8 @@ public final class FortronFieldData extends SavedData {
 	boolean changed = false;
 	while (budget-- > 0 && !cleanupPositions.isEmpty()) {
 
-	    int index = level.random.nextInt(cleanupPositions.size());
+	    // MC 26.1: Level.random is private; the accessor is getRandom().
+	    int index = level.getRandom().nextInt(cleanupPositions.size());
 
 	    long packedPos = cleanupPositions.getLong(index);
 
@@ -380,7 +390,8 @@ public final class FortronFieldData extends SavedData {
 	    queuedPositions.remove(packedPos);
 
 	    BlockPos pos = BlockPos.of(packedPos);
-	    long chunkKey = ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4);
+	    // MC 26.1: record ChunkPos - the static asLong(x, z) became pack(x, z).
+	    long chunkKey = ChunkPos.pack(pos.getX() >> 4, pos.getZ() >> 4);
 
 	    /*
 	     * Chunk may have unloaded since the position entered the runtime queue. Leave
@@ -483,8 +494,10 @@ public final class FortronFieldData extends SavedData {
 			    .forGetter(FortronFieldData::writePendingRemovals))
 	    .apply(instance, FortronFieldData::read));
 
-    public static final SavedDataType<FortronFieldData> TYPE = new SavedDataType<>(DATA_NAME, FortronFieldData::new,
-	    CODEC);
+    // MC 26.1: SavedDataType is a record keyed by Identifier; the String name and the
+    // diamond no longer infer (same shape as Nuclear Science's QuantumCapacitorData).
+    public static final SavedDataType<FortronFieldData> TYPE = new SavedDataType<FortronFieldData>(
+	    Identifier.fromNamespaceAndPath(ModularForcefields.ID, DATA_NAME), FortronFieldData::new, CODEC);
 
     private List<ProjectorEntry> writeProjectors() {
 	List<ProjectorEntry> entries = new ArrayList<>();

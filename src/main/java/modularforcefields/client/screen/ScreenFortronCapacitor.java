@@ -3,7 +3,6 @@ package modularforcefields.client.screen;
 import modularforcefields.common.inventory.container.ContainerFortronCapacitor;
 import modularforcefields.common.tile.TileFortronCapacitor;
 import modularforcefields.prefab.utils.MFFSTextUtils;
-import modularforcefields.registers.ModularForcefieldsFluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import voltaic.api.electricity.formatting.ChatFormatter;
@@ -14,23 +13,24 @@ import voltaic.prefab.screen.component.types.gauges.ScreenComponentFluidGauge;
 
 public class ScreenFortronCapacitor extends GenericScreen<ContainerFortronCapacitor> {
     public ScreenFortronCapacitor(ContainerFortronCapacitor container, Inventory playerInventory, Component title) {
-	super(container, playerInventory, title);
+	// MC 26.1: imageWidth/imageHeight are final constructor parameters of
+	// AbstractContainerScreen now - the +40 resize goes through the 5-arg super
+	// instead of field assignment (inventoryLabelY derives as imageHeight - 94).
+	super(container, playerInventory, title, 176, 166 + 40);
 	addComponent(new ScreenComponentFluidGauge(() -> {
 	    TileFortronCapacitor capacitor = container.getSafeHost().orElse(null);
 	    return capacitor != null ? capacitor.fortronTank : null;
 	}, 8, 27));
 	addComponent(new ScreenComponentMultiLabel(0, 0, matrixStack -> {
 	    if (container.getSafeHost().orElse(null) instanceof TileFortronCapacitor capacitor) {
-		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.transfer", ChatFormatter
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.transfer", ChatFormatter
 			.getChatDisplayShort((int) (capacitor.getTransfer() / 1000.0 * 20), DisplayUnits.BUCKETS)
 			.append(" / s")), 25, 45, 0xFF404040, false);
-		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.linked", capacitor.getConnections()), 25,
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", capacitor.getConnections()), 25,
 			55, 0xFF404040, false);
-		matrixStack.drawString(font, MFFSTextUtils.gui("fortrondevice.frequency", capacitor.getFrequency()), 25,
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", capacitor.getFrequency()), 25,
 			35, 0xFF404040, false);
 	    }
 	}));
-	imageHeight += 40;
-	inventoryLabelY += 40;
     }
 }

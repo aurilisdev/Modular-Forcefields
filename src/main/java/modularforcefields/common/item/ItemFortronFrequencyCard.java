@@ -38,7 +38,9 @@ public class ItemFortronFrequencyCard extends ItemVoltaic {
 		freq = 0;
 	    }
 	    stack.set(ModularForcefieldsDataComponentTypes.FREQUENCY, freq);
-	    player.displayClientMessage(MFFSTextUtils.chatMessage("frequencycard.text", freq), true);
+	    // MC 26.1: Player#displayClientMessage is gone; sendSystemMessage replaces it
+	    // (same substitution as Electrodynamics' ItemMultimeter).
+	    player.sendSystemMessage(MFFSTextUtils.chatMessage("frequencycard.text", freq));
 	}
     }
 
