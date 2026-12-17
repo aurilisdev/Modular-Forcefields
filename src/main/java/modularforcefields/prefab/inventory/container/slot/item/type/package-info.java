@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package modularforcefields.prefab.inventory.container.slot.item.type;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

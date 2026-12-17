@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.google.common.collect.Sets;
 
@@ -46,6 +46,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
@@ -53,7 +54,6 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentContainerProvider;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.tile.components.type.ComponentTickable;
-import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.prefab.utilities.object.Location;
 
 public class TileFortronFieldProjector extends TileFortronConnective {
@@ -357,7 +357,8 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 	if (level instanceof ServerLevel serverLevel) {
 
 	    FortronFieldData.get(serverLevel).claim(projectorId.getValue(), worldPosition, fieldPoint);
-	    if (currentlyGenerated == 0 || serverLevel.random.nextInt(4) == 0) {
+	    // MC 26.1: Level.random is private; the accessor is getRandom().
+	    if (currentlyGenerated == 0 || serverLevel.getRandom().nextInt(4) == 0) {
 		PacketFortronBeam.send(serverLevel, Vec3.atCenterOf(worldPosition), Vec3.atCenterOf(fieldPoint),
 			getFieldColor().getFireworkColor(), 20);
 	    }

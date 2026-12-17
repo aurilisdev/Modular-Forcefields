@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import modularforcefields.ModularForcefields;
+import modularforcefields.common.packet.PacketFortronBeam;
 import modularforcefields.common.settings.MFFSConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,17 +21,16 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
 /**
  * Renders fortron beams that remain active while refreshed and fade after their
  * duration expires.
  */
-@OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = ModularForcefields.ID, value = Dist.CLIENT)
 public class FortronBeamRenderer {
 
@@ -62,6 +62,13 @@ public class FortronBeamRenderer {
 	    return this.color == color && ((this.from.equals(from) && this.to.equals(to))
 		    || (this.from.equals(to) && this.to.equals(from)));
 	}
+    }
+
+    @SubscribeEvent
+    public static void registerPayloadHandler(RegisterClientPayloadHandlersEvent event) {
+	event.register(PacketFortronBeam.TYPE, (packet, context) -> addBeam(
+		new Vec3(packet.fromX(), packet.fromY(), packet.fromZ()),
+		new Vec3(packet.toX(), packet.toY(), packet.toZ()), packet.color(), packet.duration()));
     }
 
     public static void addBeam(Vec3 from, Vec3 to, int color, int duration) {
@@ -113,8 +120,11 @@ public class FortronBeamRenderer {
     // stage filter becomes
     // the handler parameter type (same dispatch Electrodynamics and Nuclear Science
     // use).
+    // MC 26.1: the AFTER_PARTICLES stage no longer exists; AfterTranslucentParticles
+    // is the post-particle stage before weather (same substitution Nuclear Science
+    // and Electrodynamics use for their late-stage overlays).
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterParticles event) {
+    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
 	if (BEAMS.isEmpty())
 	    return;
 	Minecraft mc = Minecraft.getInstance();

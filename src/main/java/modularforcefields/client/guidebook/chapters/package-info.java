@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package modularforcefields.client.guidebook.chapters;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

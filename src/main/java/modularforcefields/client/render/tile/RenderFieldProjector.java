@@ -1,6 +1,10 @@
 package modularforcefields.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+// MC 26.1: BakedQuad moved to client.resources.model.geometry; BlockModelPart became
+// BlockStateModelPart in the dispatch package; SimpleModelWrapper moved to
+// client.resources.model (import dropped - it is not referenced in this class).
+import com.mojang.blaze3d.vertex.QuadInstance;
 
 import modularforcefields.client.MFFSClientRegister;
 import modularforcefields.common.tile.TileFortronFieldProjector;
@@ -8,14 +12,14 @@ import modularforcefields.common.tile.projection.ProjectionType;
 import net.minecraft.client.GraphicsPreset;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -65,10 +69,10 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
 	Color color = new Color(dyeColor.getFireworkColor());
 
-	BlockModelPart ibakedmodel = null;
+	BlockStateModelPart ibakedmodel = null;
 	if (tile.fortron.getValue() > 0) {
 
-	    BlockModelPart shape = Minecraft.getInstance().getModelManager()
+	    BlockStateModelPart shape = Minecraft.getInstance().getModelManager()
 		    .getStandaloneModel(MFFSClientRegister.MODEL_FIELDFORTRON);
 
 	    if (Minecraft.getInstance().options.graphicsPreset().get() == GraphicsPreset.FABULOUS) {
@@ -89,9 +93,18 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    } else {
 		poseStack.pushPose();
 	    }
+	    // MC 26.1: VertexConsumer#putBulkData is gone; quads go through
+	    // putBakedQuad(Pose, BakedQuad, QuadInstance), where the instance carries the
+	    // per-quad colour/light/overlay overrides. The standalone model has no baked
+	    // vertex colours, so the implementation's multiply against white reproduces the
+	    // old explicit-colour override exactly (ARGB round-trip of the dye floats).
+	    QuadInstance quadInstance = new QuadInstance();
+	    quadInstance.setColor(ARGB.colorFromFloat(1.0F, color.rFloat(), color.gFloat(), color.bFloat()));
+	    quadInstance.setLightCoords(combinedLightIn);
+	    quadInstance.setOverlayCoords(combinedOverlayIn);
+
 	    for (BakedQuad quad : shape.getQuads(null)) {
-		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
-			color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn);
+		bufferIn.getBuffer(TRANSLUCENT_LAYER).putBakedQuad(poseStack.last(), quad, quadInstance);
 	    }
 
 	    poseStack.popPose();
@@ -125,8 +138,8 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 			    combinedLightIn, combinedOverlayIn);
 		}
 		for (BakedQuad quad : ibakedmodel.getQuads(null)) {
-		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBulkData(poseStack.last(), quad, color.rFloat(),
-			    color.gFloat(), color.bFloat(), 1.0F, combinedLightIn, combinedOverlayIn);
+		    // Same QuadInstance as the field loop above - same override values.
+		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBakedQuad(poseStack.last(), quad, quadInstance);
 		}
 	    }
 
