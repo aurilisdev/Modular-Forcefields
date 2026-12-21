@@ -11,7 +11,8 @@ import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.common.tile.projection.ProjectionType;
 import net.minecraft.client.GraphicsPreset;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+// MC 26.2: MultiBufferSource is gone; the Voltaic tile pipeline hands out GeometryBufferSource.
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -54,7 +55,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
     @Override
     public void render(TileFortronFieldProjector tile, float partialTicks, PoseStack poseStack,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = tile.getLevel();
 	if (level == null)
 	    return;

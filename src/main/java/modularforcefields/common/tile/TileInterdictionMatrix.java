@@ -38,6 +38,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+// MC 26.2: BlockEvent.BreakEvent moved out to its own cancellable top-level class.
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -291,7 +293,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     }
 
     @SubscribeEvent
-    public static void antiAccess(BlockEvent.BreakEvent event) {
+    public static void antiAccess(BreakBlockEvent event) {
 	for (Entry<TileInterdictionMatrix, AABB> en : matrices.entrySet()) {
 	    if (event.getLevel().isClientSide() || !en.getKey().isActiveIn(event.getLevel())
 		    || !en.getKey().blockalter) {
