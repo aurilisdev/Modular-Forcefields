@@ -25,9 +25,8 @@ public class ItemIdentificationCard extends ItemVoltaic {
     public void onUsage(Player player, ItemStack stack) {
 	stack.set(ModularForcefieldsDataComponentTypes.UUID, player.getUUID());
 	stack.set(ModularForcefieldsDataComponentTypes.NAME, player.getName().getString());
-	// MC 26.1: Player#displayClientMessage is gone; sendSystemMessage replaces it
-	// (same substitution as Electrodynamics' ItemMultimeter).
-	player.sendSystemMessage(MFFSTextUtils.chatMessage("identificationcard.text", player.getName()));
+	// MC 26.3: show the identification as an overlay instead of chat.
+	player.sendOverlayMessage(MFFSTextUtils.chatMessage("identificationcard.text", player.getName()));
     }
 
     /*

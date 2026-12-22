@@ -24,7 +24,8 @@ public final class ModularForcefields {
     public static final String NAME = "Modular Forcefields";
 
     public ModularForcefields(IEventBus bus, ModContainer container) {
-	container.registerConfig(ModConfig.Type.COMMON, MFFSConfig.getInstance().SPEC);
+	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical filename preserved on purpose.
+	container.registerConfig(ModConfig.Type.LOCAL, MFFSConfig.getInstance().SPEC, "modularforcefields-local.toml");
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}

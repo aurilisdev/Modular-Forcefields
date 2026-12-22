@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "E": "#c:ender_pearls",
     "F": "modularforcefields:focusmatrix",

@@ -9,7 +9,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "D": "#c:gems/diamond",
     "F": "modularforcefields:focusmatrix",

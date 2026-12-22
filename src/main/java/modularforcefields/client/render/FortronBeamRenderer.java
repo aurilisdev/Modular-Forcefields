@@ -13,7 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
 /**
@@ -101,25 +101,9 @@ public class FortronBeamRenderer {
 	});
     }
 
-    // 1.21.8: RenderLevelStageEvent is abstract - it has no getStage(), no Stage
-    // enum and no
-    // getProjectionMatrix(). Each render stage is now its own subclass, so the
-    // stage filter becomes
-    // the handler parameter type (same dispatch Electrodynamics and Nuclear Science
-    // use).
-    // MC 26.1: the AFTER_PARTICLES stage no longer exists; AfterTranslucentParticles
-    // is the post-particle stage before weather (same substitution Nuclear Science
-    // and Electrodynamics use for their late-stage overlays).
-    // MC 26.2: Minecraft#renderBuffers()/MultiBufferSource are gone and level-stage
-    // events expose no submit collector, so the beams go through the per-frame
-    // gizmo pipeline - the sanctioned world-overlay route Electrodynamics uses for
-    // its level-stage handlers (HandlerSeismicScanner & co). Gizmos are world-space,
-    // which drops the old camera translation; the coloured textured ribbon degrades
-    // to a plain coloured line stroke that carries the beam ARGB directly, alpha
-    // included, so fade behaviour is preserved. Default gizmo line width (3 px)
-    // replaces the 0.07-block ribbon half-width.
+    // Submit once before LevelRenderer drains its gizmos, independent of transparency mode.
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
 	if (BEAMS.isEmpty())
 	    return;
 	Minecraft mc = Minecraft.getInstance();

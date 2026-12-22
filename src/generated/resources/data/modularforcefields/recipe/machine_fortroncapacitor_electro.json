@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "F": "modularforcefields:focusmatrix",
     "P": "#c:plates/steel",

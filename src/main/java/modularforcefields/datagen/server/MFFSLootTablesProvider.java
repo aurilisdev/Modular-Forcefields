@@ -6,14 +6,14 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.common.block.SubtypeMFFSMachine;
 import modularforcefields.registers.ModularForcefieldsBlocks;
 import modularforcefields.registers.ModularForcefieldsTiles;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.block.Block;
 import voltaic.datagen.utils.server.loottable.BaseLootTablesProvider;
 
 public class MFFSLootTablesProvider extends BaseLootTablesProvider {
 
-    public MFFSLootTablesProvider(HolderLookup.Provider provider) {
-	super(ModularForcefields.ID, provider);
+    public MFFSLootTablesProvider(LootTableSubProvider.Context context) {
+	super(ModularForcefields.ID, context);
     }
 
     @Override

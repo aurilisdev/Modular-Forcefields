@@ -1,55 +1,29 @@
 package modularforcefields.datagen.server.recipe;
 
-import java.util.concurrent.CompletableFuture;
-
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
 import modularforcefields.datagen.server.recipe.vanilla.MFFSCraftingTableRecipes;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
 import voltaic.datagen.utils.server.recipe.BaseRecipeProvider;
 
 /**
- * MC 1.21.4 port.
+ * MC 26.3 port (mirrors nuclearscience.datagen...NuclearScienceRecipeProvider).
  *
- * RecipeProvider is no longer a DataProvider, so DataGenerators can no longer
- * hand it to addProvider directly. RecipeProvider.Runner is the DataProvider
- * now: it owns the PackOutput and creates the real provider once the registry
- * lookup future completes. This mirrors NeoForge's own
- * NeoForgeRecipeProvider.Runner and the Voltaic / Electrodynamics / Nuclear
- * Science ports.
- *
- * The generator list moved into the inner provider, because BaseRecipeProvider
- * already owns generators plus the registries/output those
- * AbstractRecipeGenerator instances need.
+ * RecipeProvider.Runner is gone and providers are no longer DataProviders - the datapack
+ * registry gatherer builds this one via .recipe(...) with the recipe and advancement
+ * bootstrap contexts, wired in modularforcefields.datagen.DataGenerators. The generator
+ * list lives directly in addRecipes(), exactly like Voltaic's, Electrodynamics' and
+ * Nuclear Science's ports.
  */
-public class MFFSRecipeProvider extends RecipeProvider.Runner {
+public class MFFSRecipeProvider extends BaseRecipeProvider {
 
-    public MFFSRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider);
+    public MFFSRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-	return new MFFSRecipes(registries, output);
-    }
-
-    @Override
-    public String getName() {
-	return "Modular Forcefields Recipes";
-    }
-
-    private static class MFFSRecipes extends BaseRecipeProvider {
-
-	protected MFFSRecipes(HolderLookup.Provider registries, RecipeOutput output) {
-	    super(registries, output);
-	}
-
-	@Override
-	public void addRecipes() {
-	    generators.add(new MFFSCraftingTableRecipes());
-	}
-
+    public void addRecipes() {
+        generators.add(new MFFSCraftingTableRecipes());
     }
 
 }

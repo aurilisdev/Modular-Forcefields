@@ -1,5 +1,6 @@
 package modularforcefields.client.render.tile;
 
+import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 // MC 26.1: BakedQuad moved to client.resources.model.geometry; BlockModelPart became
 // BlockStateModelPart in the dispatch package; SimpleModelWrapper moved to
@@ -135,7 +136,7 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    if (ibakedmodel != null) {
 		poseStack.translate(0.5, 1.25, 0.5);
 		poseStack.scale(0.25f, 0.25f, 0.25f);
-		poseStack.mulPose(MathUtils.rotQuaternionDeg(rotX, rotY, rotZ));
+		poseStack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(rotX, rotY, rotZ)));
 		if (Minecraft.getInstance().options.graphicsPreset().get() == GraphicsPreset.FABULOUS) {
 		    RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.TRANSLUCENT, poseStack, bufferIn,
 			    combinedLightIn, combinedOverlayIn);

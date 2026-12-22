@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "modularforcefields:moduleupgradeshock",
     "C": "#c:chests/ender",
