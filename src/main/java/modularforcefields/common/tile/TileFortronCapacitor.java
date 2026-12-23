@@ -9,7 +9,6 @@ import modularforcefields.common.item.subtype.SubtypeModule;
 import modularforcefields.registers.ModularForcefieldsItems;
 import modularforcefields.registers.ModularForcefieldsTiles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -89,7 +88,8 @@ public class TileFortronCapacitor extends TileFortronConnective {
     public void onInventoryChange(ComponentInventory inv, int slot) {
 	super.onInventoryChange(inv, slot);
 	int max = getMaxStored();
-	fortron.setValue(Mth.clamp(fortron.getValue(), 0, max));
+	// MC 26.4: Mth.clamp is gone; JDK 25's Math.clamp covers the int overload.
+	fortron.setValue(Math.clamp(fortron.getValue(), 0, max));
 	fortronCapacity.setValue(max);
     }
 

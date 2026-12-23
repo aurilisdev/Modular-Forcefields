@@ -494,8 +494,10 @@ public final class FortronFieldData extends SavedData {
 			    .forGetter(FortronFieldData::writePendingRemovals))
 	    .apply(instance, FortronFieldData::read));
 
-    // MC 26.1: SavedDataType is a record keyed by Identifier; the String name and the
-    // diamond no longer infer (same shape as Nuclear Science's QuantumCapacitorData).
+    // MC 26.1: SavedDataType is a record keyed by Identifier; the String name and
+    // the
+    // diamond no longer infer (same shape as Nuclear Science's
+    // QuantumCapacitorData).
     public static final SavedDataType<FortronFieldData> TYPE = new SavedDataType<FortronFieldData>(
 	    Identifier.fromNamespaceAndPath(ModularForcefields.ID, DATA_NAME), FortronFieldData::new, CODEC);
 

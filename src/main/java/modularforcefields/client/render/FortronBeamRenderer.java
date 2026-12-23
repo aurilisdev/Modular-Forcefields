@@ -8,6 +8,7 @@ import modularforcefields.common.packet.PacketFortronBeam;
 import modularforcefields.common.settings.MFFSConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.gizmos.Gizmos;
+import net.minecraft.gizmos.Gizmos.TemporaryCollection;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,9 +54,9 @@ public class FortronBeamRenderer {
 
     @SubscribeEvent
     public static void registerPayloadHandler(RegisterClientPayloadHandlersEvent event) {
-	event.register(PacketFortronBeam.TYPE, (packet, context) -> addBeam(
-		new Vec3(packet.fromX(), packet.fromY(), packet.fromZ()),
-		new Vec3(packet.toX(), packet.toY(), packet.toZ()), packet.color(), packet.duration()));
+	event.register(PacketFortronBeam.TYPE,
+		(packet, context) -> addBeam(new Vec3(packet.fromX(), packet.fromY(), packet.fromZ()),
+			new Vec3(packet.toX(), packet.toY(), packet.toZ()), packet.color(), packet.duration()));
     }
 
     public static void addBeam(Vec3 from, Vec3 to, int color, int duration) {
@@ -101,14 +102,15 @@ public class FortronBeamRenderer {
 	});
     }
 
-    // Submit once before LevelRenderer drains its gizmos, independent of transparency mode.
+    // Submit once before LevelRenderer drains its gizmos, independent of
+    // transparency mode.
     @SubscribeEvent
     public static void onRenderLevel(SubmitCustomGeometryEvent event) {
 	if (BEAMS.isEmpty())
 	    return;
 	Minecraft mc = Minecraft.getInstance();
 	float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-	try (var ignored = mc.levelRenderer.collectPerFrameRenderThreadGizmos()) {
+	try (TemporaryCollection _ = mc.levelRenderer.collectPerFrameRenderThreadGizmos()) {
 	    int limit = maxRenderedBeams(mc);
 	    int rendered = 0;
 	    for (Beam beam : BEAMS) {

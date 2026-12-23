@@ -28,7 +28,6 @@ import modularforcefields.registers.ModularForcefieldsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
@@ -40,6 +39,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -168,7 +168,8 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    fortronCapacity.setValue(getMaxFortron());
-	    fortron.setValue(Mth.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
+	    // MC 26.4: Mth.clamp is gone; JDK 25's Math.clamp covers the int overload.
+	    fortron.setValue(Math.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
 	    boolean isLit = getBlockState().getValue(VoltaicBlockStates.LIT);
 	    boolean shouldLit = fortron.getValue() > 0;
 	    if (isLit != shouldLit) {
@@ -359,8 +360,10 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 	    FortronFieldData.get(serverLevel).claim(projectorId.getValue(), worldPosition, fieldPoint);
 	    // MC 26.1: Level.random is private; the accessor is getRandom().
 	    if (currentlyGenerated == 0 || serverLevel.getRandom().nextInt(4) == 0) {
+		// MC 26.4: DyeColor.getFireworkColor() is gone; the default per-dye map colour
+		// keeps the beam tint stable and matches the client-side derivation.
 		PacketFortronBeam.send(serverLevel, Vec3.atCenterOf(worldPosition), Vec3.atCenterOf(fieldPoint),
-			getFieldColor().getFireworkColor(), 20);
+			MapColor.DYE_TO_DEFAULT_COLOR.pick(getFieldColor()).col, 20);
 	    }
 	}
 
@@ -426,7 +429,12 @@ public class TileFortronFieldProjector extends TileFortronConnective {
     private void collect(Level level, BlockPos fieldPoint, BlockState state) {
 	if (hasCollectionModule) {
 
-	    List<ItemStack> items = Block.getDrops(state, (ServerLevel) level, fieldPoint, null);
+	    // MC 26.4: the old four-argument Block.getDrops is gone; the surviving static
+	    // helper takes
+	    // (state, level, pos, blockEntity, breaker, tool). No entity or tool was passed
+	    // before, so
+	    // this keeps the plain no-fortune drop behaviour.
+	    List<ItemStack> items = Block.getDrops(state, (ServerLevel) level, fieldPoint, null, null, ItemStack.EMPTY);
 
 	    for (Direction dir : Direction.values()) {
 
@@ -435,8 +443,8 @@ public class TileFortronFieldProjector extends TileFortronConnective {
 		    continue;
 		}
 
-		ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, entity.getBlockPos(),
-			entity.getBlockState(), entity, dir);
+		ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK,
+			entity.getBlockPos(), entity.getBlockState(), entity, dir);
 
 		if (handler == null) {
 		    continue;

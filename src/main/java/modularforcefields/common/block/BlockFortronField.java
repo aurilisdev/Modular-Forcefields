@@ -93,8 +93,10 @@ public class BlockFortronField extends Block {
     }
 
     @Override
-    // 1.21.5 added an InsideBlockEffectApplier parameter and a later release added a
-    // trailing boolean intersects flag; this field only hurts living entities directly,
+    // 1.21.5 added an InsideBlockEffectApplier parameter and a later release added
+    // a
+    // trailing boolean intersects flag; this field only hurts living entities
+    // directly,
     // so both are
     // unused (same as Volt's GenericEntityBlock and ED's BlockRawOre).
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,

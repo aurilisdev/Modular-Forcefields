@@ -26,10 +26,10 @@ public class ScreenFortronCapacitor extends GenericScreen<ContainerFortronCapaci
 		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.transfer", ChatFormatter
 			.getChatDisplayShort((int) (capacitor.getTransfer() / 1000.0 * 20), DisplayUnits.BUCKETS)
 			.append(" / s")), 25, 45, 0xFF404040, false);
-		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", capacitor.getConnections()), 25,
-			55, 0xFF404040, false);
-		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", capacitor.getFrequency()), 25,
-			35, 0xFF404040, false);
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", capacitor.getConnections()), 25, 55,
+			0xFF404040, false);
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", capacitor.getFrequency()), 25, 35,
+			0xFF404040, false);
 	    }
 	}));
     }

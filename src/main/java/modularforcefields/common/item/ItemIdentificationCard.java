@@ -25,7 +25,7 @@ public class ItemIdentificationCard extends ItemVoltaic {
     public void onUsage(Player player, ItemStack stack) {
 	stack.set(ModularForcefieldsDataComponentTypes.UUID, player.getUUID());
 	stack.set(ModularForcefieldsDataComponentTypes.NAME, player.getName().getString());
-	// MC 26.3: show the identification as an overlay instead of chat.
+	// MC 26.4: show the identification as an overlay instead of chat.
 	player.sendOverlayMessage(MFFSTextUtils.chatMessage("identificationcard.text", player.getName()));
     }
 

@@ -30,8 +30,8 @@ public class ScreenInterdictionMatrix extends GenericScreen<ContainerInterdictio
 			25, 105, 0xFF404040, false);
 		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", matrix.getConnections()), 25, 95,
 			0xFF404040, false);
-		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", matrix.getFrequency()), 25,
-			85, 0xFF404040, false);
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", matrix.getFrequency()), 25, 85,
+			0xFF404040, false);
 	    }
 	}));
     }

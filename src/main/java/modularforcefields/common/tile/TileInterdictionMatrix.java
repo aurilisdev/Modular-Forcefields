@@ -17,7 +17,6 @@ import modularforcefields.registers.ModularForcefieldsDataComponentTypes;
 import modularforcefields.registers.ModularForcefieldsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,7 +97,7 @@ public class TileInterdictionMatrix extends TileFortronConnective {
 	mirrorFortronTank(fortronTank, fortron.getValue(), fortronCapacity.getValue());
 	if (tickable.getTicks() % 20 == 0) {
 	    fortronCapacity.setValue(getMaxFortron());
-	    fortron.setValue(Mth.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
+	    fortron.setValue(Math.clamp(fortron.getValue(), 0, fortronCapacity.getValue()));
 	    boolean isLit = getBlockState().getValue(VoltaicBlockStates.LIT);
 	    boolean shouldLit = fortron.getValue() > 0;
 	    if (isLit != shouldLit) {
@@ -345,7 +344,8 @@ public class TileInterdictionMatrix extends TileFortronConnective {
     }
 
     private void onChanged(ComponentInventory inv, int index) {
-	radius = Mth.clamp(countModules(SubtypeModule.manipulationscale), 0, MAX_RADIUS);
+	// MC 26.4: Mth.clamp is gone; JDK 25's Math.clamp covers the int overload.
+	radius = Math.clamp(countModules(SubtypeModule.manipulationscale), 0, MAX_RADIUS);
 	strength = Math.max(0, countModules(SubtypeModule.upgradestrength));
 	long use = (BASEENERGY + (long) strength) * radius * radius * radius;
 	scaleEnergy.setValue((int) Math.min(use, Integer.MAX_VALUE / 41L));

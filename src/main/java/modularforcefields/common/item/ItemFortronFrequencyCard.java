@@ -38,7 +38,7 @@ public class ItemFortronFrequencyCard extends ItemVoltaic {
 		freq = 0;
 	    }
 	    stack.set(ModularForcefieldsDataComponentTypes.FREQUENCY, freq);
-	    // MC 26.3: show the frequency as an overlay instead of chat.
+	    // MC 26.4: show the frequency as an overlay instead of chat.
 	    player.sendOverlayMessage(MFFSTextUtils.chatMessage("frequencycard.text", freq));
 	}
     }

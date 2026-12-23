@@ -7,10 +7,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 
 /**
- * In 26.2 tag datagen adds entries as ResourceKeys rather than runtime values. This appender delegates everything to
- * the wrapped TagAppender while additionally accepting raw values, resolved through the given resolver function, so
- * existing value-based add() call sites can be kept as-is. Same pattern as the Electrodynamics/Nuclear-Science
- * equivalent classes.
+ * In 26.2 tag datagen adds entries as ResourceKeys rather than runtime values.
+ * This appender delegates everything to the wrapped TagAppender while
+ * additionally accepting raw values, resolved through the given resolver
+ * function, so existing value-based add() call sites can be kept as-is. Same
+ * pattern as the Electrodynamics/Nuclear-Science equivalent classes.
  */
 public class ValueTagAppender<T> implements TagAppender<T> {
 

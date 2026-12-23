@@ -1,6 +1,7 @@
 package modularforcefields.client.render.tile;
 
 import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 // MC 26.1: BakedQuad moved to client.resources.model.geometry; BlockModelPart became
 // BlockStateModelPart in the dispatch package; SimpleModelWrapper moved to
@@ -12,8 +13,6 @@ import modularforcefields.common.tile.TileFortronFieldProjector;
 import modularforcefields.common.tile.projection.ProjectionType;
 import net.minecraft.client.GraphicsPreset;
 import net.minecraft.client.Minecraft;
-// MC 26.2: MultiBufferSource is gone; the Voltaic tile pipeline hands out GeometryBufferSource.
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -24,8 +23,11 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+// MC 26.2: MultiBufferSource is gone; the Voltaic tile pipeline hands out GeometryBufferSource.
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -69,7 +71,10 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 
 	DyeColor dyeColor = tile.getFieldColor();
 
-	Color color = new Color(dyeColor.getFireworkColor());
+	// MC 26.4: DyeColor.getFireworkColor() is gone; the default per-dye map colour
+	// keeps this in sync
+	// with the value TileFortronFieldProjector sends in PacketFortronBeam.
+	Color color = new Color(MapColor.DYE_TO_DEFAULT_COLOR.pick(dyeColor).col);
 
 	BlockStateModelPart ibakedmodel = null;
 	if (tile.fortron.getValue() > 0) {
@@ -106,9 +111,9 @@ public class RenderFieldProjector extends AbstractTileRenderer<TileFortronFieldP
 	    quadInstance.setOverlayCoords(combinedOverlayIn);
 
 	    if (shape != null) {
-	        for (BakedQuad quad : shape.getQuads(null)) {
+		for (BakedQuad quad : shape.getQuads(null)) {
 		    bufferIn.getBuffer(TRANSLUCENT_LAYER).putBakedQuad(poseStack.last(), quad, quadInstance);
-	        }
+		}
 	    }
 
 	    poseStack.popPose();

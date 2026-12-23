@@ -22,16 +22,13 @@ public class ModularForcefieldsCapabilities {
 	    if (type == null) {
 		throw new IllegalStateException("Missing block entity type: " + entry.getId());
 	    }
-	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK,
-		    type, GenericTile::getElectrodynamicCapability);
-	    event.registerBlockEntity(Capabilities.Fluid.BLOCK,
-		    type, GenericTile::getFluidHandlerCapability);
-	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_GASHANDLER_BLOCK,
-		    type, GenericTile::getGasHandlerCapability);
-	    event.registerBlockEntity(Capabilities.Item.BLOCK,
-		    type, GenericTile::getItemHandlerCapability);
-	    event.registerBlockEntity(Capabilities.Energy.BLOCK,
-		    type, GenericTile::getForgeEnergyCapability);
+	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK, type,
+		    GenericTile::getElectrodynamicCapability);
+	    event.registerBlockEntity(Capabilities.Fluid.BLOCK, type, GenericTile::getFluidHandlerCapability);
+	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_GASHANDLER_BLOCK, type,
+		    GenericTile::getGasHandlerCapability);
+	    event.registerBlockEntity(Capabilities.Item.BLOCK, type, GenericTile::getItemHandlerCapability);
+	    event.registerBlockEntity(Capabilities.Energy.BLOCK, type, GenericTile::getForgeEnergyCapability);
 	});
 
     }

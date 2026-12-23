@@ -35,14 +35,14 @@ public class ScreenCoercionDeriver extends GenericScreen<ContainerCoercionDerive
 				.getChatDisplayShort((int) (deriver.getTransfer() / 1000.0 * 20), DisplayUnits.BUCKETS)
 				.append(" / s")),
 			25, 65, 0xFF404040, false);
-		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", deriver.getConnections()), 25,
-			55, 0xFF404040, false);
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.linked", deriver.getConnections()), 25, 55,
+			0xFF404040, false);
 		matrixStack.text(font,
 			MFFSTextUtils.gui("fortrondevice.usage",
 				ChatFormatter.getChatDisplayShort(deriver.getTransfer() * 20, DisplayUnits.WATT)),
 			25, 45, 0xFF404040, false);
-		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", deriver.getFrequency()), 25,
-			35, 0xFF404040, false);
+		matrixStack.text(font, MFFSTextUtils.gui("fortrondevice.frequency", deriver.getFrequency()), 25, 35,
+			0xFF404040, false);
 	    }
 	}));
     }

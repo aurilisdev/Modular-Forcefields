@@ -2,7 +2,6 @@ package modularforcefields.datagen.server.tags.types;
 
 import java.util.concurrent.CompletableFuture;
 
-import modularforcefields.ModularForcefields;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -19,10 +18,12 @@ public class MFFSItemTagsProvider extends ItemTagsProvider {
     // block-tag side
     // itself, so the BlockTagsProvider/contentsGetter argument is gone too (same as
     // Nuclear Science).
+    // MC 26.4: the modId constructor argument is gone too; only (output,
+    // lookupProvider) remains.
     // This provider intentionally adds no tags; it exists so the item-tag file is
     // still written.
     public MFFSItemTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-	super(output, lookupProvider, ModularForcefields.ID);
+	super(output, lookupProvider);
     }
 
     @Override

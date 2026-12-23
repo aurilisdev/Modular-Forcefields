@@ -6,8 +6,8 @@ import modularforcefields.ModularForcefields;
 import modularforcefields.common.block.SubtypeMFFSMachine;
 import modularforcefields.common.item.subtype.SubtypeModule;
 import modularforcefields.registers.ModularForcefieldsItems;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -242,9 +242,9 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('F', ModularForcefieldsItems.ITEM_FOCUSMATRIX.get())
 		//
-		.addKey('C', Tags.Items.CHESTS)
+		.addKey('C', Tags.BlockItems.CHESTS.item())
 		//
-		.addKey('B', Tags.Items.STORAGE_BLOCKS_IRON)
+		.addKey('B', Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_blockaccess", output);
 
@@ -259,7 +259,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('F', ModularForcefieldsItems.ITEM_FOCUSMATRIX.get())
 		//
-		.addKey('B', Tags.Items.STORAGE_BLOCKS_GOLD)
+		.addKey('B', Tags.BlockItems.STORAGE_BLOCKS_GOLD.item())
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_blockalter", output);
 
@@ -350,7 +350,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('F', ModularForcefieldsItems.ITEM_FOCUSMATRIX.get())
 		//
-		.addKey('B', Tags.Items.STORAGE_BLOCKS_LAPIS)
+		.addKey('B', Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
 		//
 		.complete(ModularForcefields.ID, "module_upgrade_interior", output);
 
@@ -611,7 +611,7 @@ public class MFFSCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('#', ModularForcefieldsItems.ITEMS_MODULE.getValue(SubtypeModule.upgradeshock))
 		//
-		.addKey('C', Tags.Items.CHESTS_ENDER)
+		.addKey('C', Tags.BlockItems.CHESTS_ENDER.item())
 		//
 		.complete(ModularForcefields.ID, "machine_interdictionmatrix", output);
 

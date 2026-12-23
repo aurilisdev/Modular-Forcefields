@@ -56,7 +56,8 @@ public class TileFortronConnective extends GenericTile {
     protected void findConnections(Level level) {
 	Predicate<BlockEntity> predicate = getConnectionTest();
 	for (BlockEntity entity : WorldUtils.getNearbyTiles(level, worldPosition, 5)) {
-	    if (entity != this && entity instanceof TileFortronConnective connection && predicate.test(entity)) {
+	    if (entity != this && entity instanceof TileFortronConnective connection
+		    && connection.getFrequency() == getFrequency() && predicate.test(entity)) {
 		connections.add(connection);
 		connection.connections.add(this);
 
@@ -87,7 +88,9 @@ public class TileFortronConnective extends GenericTile {
     protected int sendFortronTo(int send, Predicate<BlockEntity> valid) {
 	int sent = 0;
 	HashSet<TileFortronConnective> sendList = (HashSet<TileFortronConnective>) connections.clone();
-	sendList.removeIf(connective -> !connective.canRecieveFortron(this) || !valid.test(connective));
+	// A frequency can change between the periodic connection checks.
+	sendList.removeIf(connective -> connective.getFrequency() != getFrequency()
+		|| !connective.canRecieveFortron(this) || !valid.test(connective));
 
 	int size = sendList.size();
 	long now = level == null ? 0 : level.getGameTime();
@@ -106,7 +109,8 @@ public class TileFortronConnective extends GenericTile {
 	    while (it.hasNext()) {
 		Map.Entry<TileFortronConnective, Long> entry = it.next();
 		TileFortronConnective target = entry.getKey();
-		if (now - entry.getValue() > BEAM_LINGER || target.isRemoved() || !connections.contains(target)) {
+		if (now - entry.getValue() > BEAM_LINGER || target.isRemoved()
+			|| target.getFrequency() != getFrequency() || !connections.contains(target)) {
 		    it.remove();
 		    continue;
 		}
@@ -154,10 +158,14 @@ public class TileFortronConnective extends GenericTile {
     protected void tickServer(Level level, ComponentTickable tickable) {
     }
 
-    // Mirrors a device's integer fortron reserve into its synced fluid tank so the client
-    // fluid gauge can render it. The 1.21.8 gauges built a transient FluidTank per render;
-    // the 1.21.11 prefab gauge requires a tile-owned PropertyFluidTank instead, so each
-    // device keeps one and this helper aligns it with the stored integer. Guarded on
+    // Mirrors a device's integer fortron reserve into its synced fluid tank so the
+    // client
+    // fluid gauge can render it. The 1.21.8 gauges built a transient FluidTank per
+    // render;
+    // the 1.21.11 prefab gauge requires a tile-owned PropertyFluidTank instead, so
+    // each
+    // device keeps one and this helper aligns it with the stored integer. Guarded
+    // on
     // capacity and amount so idle devices do not re-sync every tick.
     protected void mirrorFortronTank(PropertyFluidTank tank, int stored, int capacity) {
 	if (tank.getCapacity() != capacity) {
@@ -175,6 +183,7 @@ public class TileFortronConnective extends GenericTile {
 
     public void setFrequency(int frequency) {
 	this.frequency.setValue(frequency);
+	validateConnections();
     }
 
     protected Predicate<BlockEntity> getConnectionTest() {

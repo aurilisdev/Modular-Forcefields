@@ -33,8 +33,8 @@ public class ModularForcefieldsItems {
      * 1.21.4: every Item now requires Properties.setId(...) - NeoForge consumes the
      * registry key inside Item.<init>, so a missing id throws "Item id not set" at
      * registration time rather than failing to compile. DeferredRegister's
-     * Function<Identifier, ...> overloads inject the namespace-prefixed id,
-     * and this helper puts it on the properties. Block items are exempt: Volt's
+     * Function<Identifier, ...> overloads inject the namespace-prefixed id, and
+     * this helper puts it on the properties. Block items are exempt: Volt's
      * BlockItemVoltaic derives the item id from the block key itself.
      */
     private static Item.Properties itemProps(Identifier id) {

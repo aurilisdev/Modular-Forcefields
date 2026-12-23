@@ -16,7 +16,9 @@ public class UnifiedModularForcefieldsRegister {
 	ModularForcefieldsTiles.BLOCK_ENTITY_TYPES.register(bus);
 	ModularForcefieldsMenuTypes.MENU_TYPES.register(bus);
 	ModularForcefieldsFluids.FLUIDS.register(bus);
-	ModularForcefieldsFluidTypes.FLUID_TYPES.register(bus);
+	// MC 26.4: the FLUID_TYPES registry is gone; fluid types derive from the Fluid
+	// itself, so
+	// ModularForcefieldsFluidTypes was deleted.
 	ModularForcefieldsSounds.SOUNDS.register(bus);
 	ModularForcefieldsCreativeTabs.CREATIVE_TABS.register(bus);
     }
